@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoScan Paris — Biodiversité urbaine & détection des plantes invasives</title>
+  <style>
+    :root{
+      --bg:#f6f7f2;
+      --card:#ffffff;
+      --muted:#6a7b73;
+      --text:#173227;
+      --green:#2f8f5b;
+      --green-2:#58b67f;
+      --green-3:#dff2e6;
+      --blue:#4f91c6;
+      --beige:#efe7d2;
+      --sand:#f7f1e5;
+      --danger:#cf6b43;
+      --warning:#d59b2d;
+      --shadow:0 12px 32px rgba(23,50,39,.10);
+      --radius:22px;
+      --header-h:76px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at top right, rgba(88,182,127,.12), transparent 28%),
+        radial-gradient(circle at bottom left, rgba(79,145,198,.12), transparent 26%),
+        var(--bg);
+      line-height:1.55;
+    }
+
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .container{width:min(1180px, calc(100% - 32px)); margin-inline:auto}
+    .section{padding:72px 0}
+    .pill{
+      display:inline-flex;align-items:center;gap:10px;
+      padding:10px 14px;border-radius:999px;background:rgba(255,255,255,.75);
+      backdrop-filter: blur(10px); border:1px solid rgba(47,143,91,.12); color:var(--green);
+      font-weight:700; font-size:.92rem;
+    }
+    .eyebrow{font-size:.84rem; letter-spacing:.08em; text-transform:uppercase; color:var(--green); font-weight:800}
+    .muted{color:var(--muted)}
+    .grid{display:grid; gap:20px}
+    .card{
+      background:rgba(255,255,255,.9);
+      backdrop-filter:blur(8px);
+      border:1px solid rgba(23,50,39,.06);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+    }
+    .card-pad{padding:24px}
+    .section-title{font-size:clamp(1.8rem, 2.2vw, 2.8rem); line-height:1.08; margin:10px 0 14px}
+    .section-desc{max-width:720px; color:var(--muted)}
+
+    header{
+      position:sticky; top:0; z-index:50; height:var(--header-h);
+      backdrop-filter: blur(14px);
+      background:rgba(246,247,242,.72);
+      border-bottom:1px solid rgba(23,50,39,.08);
+    }
+    .nav{
+      height:100%; display:flex; align-items:center; justify-content:space-between; gap:18px;
+    }
+    .brand{display:flex; align-items:center; gap:12px; font-weight:900; letter-spacing:-.02em}
+    .brand-mark{
+      width:42px;height:42px;border-radius:14px;
+      background:linear-gradient(135deg, var(--green), var(--blue));
+      box-shadow:0 12px 20px rgba(47,143,91,.22);
+      display:grid;place-items:center;color:white;font-size:1.2rem;
+    }
+    nav ul{display:flex;list-style:none;padding:0;margin:0;gap:14px;flex-wrap:wrap}
+    nav a{padding:10px 12px;border-radius:12px;color:var(--muted);font-weight:700;font-size:.95rem}
+    nav a:hover{background:#fff;color:var(--text)}
+    .nav-cta{display:flex;gap:10px;align-items:center}
+
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:10px;
+      min-height:48px; padding:0 18px; border-radius:14px;
+      font-weight:800; border:0; cursor:pointer; transition:.2s ease;
+    }
+    .btn-primary{background:linear-gradient(135deg, var(--green), var(--green-2)); color:white; box-shadow:0 12px 22px rgba(47,143,91,.22)}
+    .btn-primary:hover{transform:translateY(-1px)}
+    .btn-secondary{background:#fff; color:var(--text); border:1px solid rgba(23,50,39,.08)}
+
+    .hero{padding:44px 0 34px}
+    .hero-wrap{
+      display:grid; grid-template-columns:1.05fr .95fr; gap:22px; align-items:stretch;
+    }
+    .hero-card{padding:28px; position:relative; overflow:hidden}
+    .hero-card::after{
+      content:""; position:absolute; inset:auto -80px -100px auto; width:220px; height:220px;
+      background:radial-gradient(circle, rgba(88,182,127,.16), transparent 70%);
+    }
+    .hero h1{
+      margin:.3rem 0 1rem; font-size:clamp(2.5rem, 5vw, 4.5rem); line-height:.95; letter-spacing:-.045em;
+    }
+    .hero p{font-size:1.04rem; color:var(--muted); max-width:62ch}
+    .hero-actions{display:flex; gap:12px; flex-wrap:wrap; margin-top:22px}
+    .hero-kpis{display:grid; grid-template-columns:repeat(3, 1fr); gap:12px; margin-top:26px}
+    .kpi{padding:18px; border-radius:18px; background:linear-gradient(180deg, rgba(255,255,255,.94), rgba(247,241,229,.85)); border:1px solid rgba(23,50,39,.06)}
+    .kpi strong{display:block; font-size:1.7rem; line-height:1; margin-bottom:8px}
+    .kpi span{color:var(--muted); font-size:.92rem}
+
+    .hero-visual{position:relative; min-height:520px; overflow:hidden; background:linear-gradient(180deg, #fafdff 0%, #edf4f6 52%, #e5f2ea 100%)}
+    .hero-visual .sky{position:absolute; inset:0}
+    .cloud{position:absolute; background:rgba(255,255,255,.7); border-radius:999px; filter:blur(1px)}
+    .cloud::before,.cloud::after{content:""; position:absolute; background:inherit; border-radius:inherit}
+    .cloud.c1{width:120px;height:34px; top:52px; left:48px}
+    .cloud.c1::before{width:54px;height:54px; left:10px; top:-20px}
+    .cloud.c1::after{width:44px;height:44px; right:14px; top:-14px}
+    .cloud.c2{width:150px;height:40px; top:84px; right:52px}
+    .cloud.c2::before{width:64px;height:64px; left:18px; top:-24px}
+    .cloud.c2::after{width:48px;height:48px; right:24px; top:-14px}
+
+    .mini-map{
+      position:absolute; inset:28px 24px 22px 24px; border-radius:26px; overflow:hidden;
+      box-shadow: inset 0 0 0 1px rgba(23,50,39,.07);
+      background:
+        linear-gradient(120deg, rgba(255,255,255,.68), rgba(255,255,255,.42)),
+        linear-gradient(0deg, #cfe9d6 0 100%);
+    }
+    .mini-map svg{width:100%; height:100%; display:block}
+    .mini-map img,.species-cover img,.panel-media img{width:100%;height:100%;object-fit:cover;display:block}
+    .floating-panel{
+      position:absolute; left:20px; right:20px; bottom:20px; background:rgba(255,255,255,.85);
+      backdrop-filter:blur(12px); border:1px solid rgba(23,50,39,.08); border-radius:20px; padding:16px;
+      display:grid; grid-template-columns:1.2fr .8fr; gap:16px;
+    }
+    .note-list{display:grid; gap:10px}
+    .note{
+      display:flex; align-items:flex-start; gap:10px; padding:10px 12px; border-radius:14px;
+      background:rgba(47,143,91,.07); color:var(--text); font-size:.94rem;
+    }
+    .stat-ring{display:grid; grid-template-columns:repeat(2,1fr); gap:10px}
+    .mini-stat{padding:12px;border-radius:14px;background:#fff;border:1px solid rgba(23,50,39,.08)}
+    .mini-stat strong{display:block;font-size:1.4rem}
+
+    .info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+    .info-card{padding:22px;border-radius:20px;background:linear-gradient(180deg,#fff,#fbfbf8);border:1px solid rgba(23,50,39,.06);box-shadow:var(--shadow)}
+    .info-card .icon{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;background:var(--green-3);font-size:1.25rem;margin-bottom:12px}
+    .info-card h3{margin:0 0 8px;font-size:1.12rem}
+    .info-card p{margin:0;color:var(--muted);font-size:.97rem}
+
+    .map-layout{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:start;margin-top:28px}
+    .map-card{padding:18px}
+    .map-head{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;padding:6px 6px 14px}
+    .filters{display:flex;gap:8px;flex-wrap:wrap}
+    .filter-btn{
+      border:1px solid rgba(23,50,39,.08); background:#fff; color:var(--muted);
+      border-radius:999px; padding:9px 12px; font-weight:700; cursor:pointer;
+    }
+    .filter-btn.active{background:var(--green); color:#fff; border-color:transparent}
+
+    .map-scene{
+      position:relative; aspect-ratio:16/10; border-radius:24px; overflow:hidden;
+      background:linear-gradient(180deg,#dff1f7 0%,#eef7ef 22%,#d6ecd9 100%);
+      box-shadow: inset 0 0 0 1px rgba(23,50,39,.08);
+    }
+    .map-scene img,.map-scene svg{width:100%;height:100%;display:block;object-fit:cover}
+    .pin{
+      position:absolute; width:22px;height:22px;border-radius:50%; border:3px solid #fff; cursor:pointer;
+      box-shadow:0 10px 18px rgba(23,50,39,.18); transform:translate(-50%,-50%); transition:.18s ease;
+      display:grid;place-items:center;color:white;font-size:.72rem;font-weight:900;
+    }
+    .pin:hover,.pin.active{transform:translate(-50%,-50%) scale(1.12)}
+    .pin::after{
+      content:""; position:absolute; bottom:-8px; left:50%; transform:translateX(-50%) rotate(45deg);
+      width:10px; height:10px; background:inherit; border-bottom:3px solid #fff; border-right:3px solid #fff;
+      box-sizing:border-box;
+    }
+    .pin.pampa{background:#d59b2d}
+    .pin.renouee{background:#cf6b43}
+    .pin.jussie{background:#4f91c6}
+    .pin.buddleia{background:#7b68b5}
+
+    .legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px;padding-inline:4px}
+    .legend-item{display:flex;align-items:center;gap:8px;font-size:.92rem;color:var(--muted)}
+    .dot{width:12px;height:12px;border-radius:50%}
+
+    .detail-panel{padding:0; overflow:hidden; position:sticky; top:calc(var(--header-h) + 16px)}
+    .panel-media{height:210px; background:linear-gradient(135deg,#dff2e6,#edf4f6); position:relative}
+    .plant-illustration{width:100%; height:100%}
+    .panel-body{padding:22px}
+    .tag-row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
+    .tag{padding:7px 11px;border-radius:999px;background:#f3f7f2;color:var(--green);font-size:.82rem;font-weight:800;border:1px solid rgba(47,143,91,.12)}
+    .status{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;font-weight:800;font-size:.86rem}
+    .status.present{background:rgba(213,155,45,.14);color:#92690b}
+    .status.processing{background:rgba(79,145,198,.14);color:#2c6294}
+    .status.removed{background:rgba(47,143,91,.12);color:#1d6f44}
+    .status.returned{background:rgba(207,107,67,.14);color:#924626}
+
+    .fact-list{display:grid;gap:12px;margin:18px 0}
+    .fact{display:grid;grid-template-columns:130px 1fr;gap:10px;padding-bottom:12px;border-bottom:1px solid rgba(23,50,39,.08)}
+    .fact strong{font-size:.9rem}
+    .fact span{color:var(--muted);font-size:.96rem}
+
+    .timeline{display:grid;gap:12px;margin-top:14px}
+    .timeline-item{display:grid;grid-template-columns:64px 1fr; gap:12px; align-items:start}
+    .timeline-date{font-weight:800; color:var(--green)}
+    .timeline-card{background:#f8fbf7;border:1px solid rgba(23,50,39,.06); border-radius:14px; padding:12px 14px}
+    .timeline-card small{color:var(--muted)}
+    .timeline-mini{display:flex; gap:8px; align-items:flex-end; margin-top:14px}
+    .bar{flex:1; border-radius:999px 999px 8px 8px; background:linear-gradient(180deg,var(--green-2),var(--green)); min-height:30px; position:relative}
+    .bar span{position:absolute; inset:auto 50% -24px auto; transform:translateX(50%); font-size:.75rem; color:var(--muted)}
+
+    .species-grid,.missions-grid,.impact-grid,.about-grid,.zones-grid,.history-grid{display:grid;gap:18px}
+    .species-grid{grid-template-columns:repeat(4,1fr); margin-top:28px}
+    .species-card{overflow:hidden}
+    .species-cover{height:150px;background:linear-gradient(135deg,#eef6ef,#edf4f6)}
+    .species-body{padding:18px}
+    .species-body h3{margin:0 0 6px}
+    .species-body p{margin:0 0 12px;color:var(--muted);font-size:.95rem}
+    .species-meta{display:flex;flex-wrap:wrap;gap:8px}
+
+    .dashboard-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:28px}
+    .metric{padding:22px}
+    .metric strong{display:block;font-size:2rem;line-height:1;margin:0 0 8px}
+    .metric .trend{margin-top:8px;color:var(--green);font-weight:700;font-size:.9rem}
+    .wide-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;margin-top:18px}
+    .chart-card{padding:22px}
+    .bars{display:grid;gap:14px;margin-top:18px}
+    .bar-row{display:grid;grid-template-columns:180px 1fr 42px;gap:12px;align-items:center}
+    .bar-track{height:12px;border-radius:999px;background:#edf2ec;overflow:hidden}
+    .bar-fill{height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--green),var(--blue))}
+    .donut{
+      width:220px;height:220px;margin:12px auto 0;border-radius:50%;
+      background:conic-gradient(var(--green) 0 62%, var(--blue) 62% 82%, var(--warning) 82% 94%, #e6ece6 94% 100%);
+      position:relative;
+    }
+    .donut::after{content:"62%\A restauré"; white-space:pre; position:absolute; inset:26px; background:#fff; border-radius:50%; display:grid; place-items:center; text-align:center; font-weight:900; font-size:1.45rem; color:var(--text); box-shadow: inset 0 0 0 1px rgba(23,50,39,.06)}
+
+    .missions-grid{grid-template-columns:repeat(3,1fr); margin-top:28px}
+    .mission{padding:22px; position:relative; overflow:hidden}
+    .mission::after{content:""; position:absolute; inset:auto -30px -30px auto; width:110px; height:110px; background:radial-gradient(circle, rgba(79,145,198,.15), transparent 70%)}
+    .mission h3{margin:0 0 8px}
+    .mission p{margin:0 0 16px;color:var(--muted)}
+    .mission .meta{display:flex;gap:8px;flex-wrap:wrap}
+    .badge-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+    .badge{padding:10px 12px;border-radius:14px;background:#f5faf6;border:1px solid rgba(47,143,91,.12);font-weight:800;font-size:.88rem;color:var(--green)}
+
+    .history-grid{grid-template-columns:1fr 1fr; margin-top:28px}
+    .history-list{padding:22px}
+    .history-item{display:grid;grid-template-columns:82px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid rgba(23,50,39,.08)}
+    .history-item:last-child{border-bottom:0}
+    .history-item strong{color:var(--green)}
+    .history-item p{margin:0;color:var(--muted)}
+
+    .impact-grid{grid-template-columns:1fr 1fr; margin-top:28px}
+    .before-after{padding:22px}
+    .compare{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+    .scene-box{border-radius:18px;overflow:hidden;border:1px solid rgba(23,50,39,.08);background:#f6faf5}
+    .scene-box .label{padding:10px 12px;background:#fff;font-weight:800;border-bottom:1px solid rgba(23,50,39,.08)}
+    .scene{height:180px; position:relative}
+
+    .zones-grid{grid-template-columns:repeat(3,1fr); margin-top:28px}
+    .zone-card{padding:22px}
+    .progress-track{height:10px;background:#edf2ec;border-radius:999px;overflow:hidden;margin-top:14px}
+    .progress-fill{height:100%;background:linear-gradient(90deg,var(--green),var(--green-2));border-radius:inherit}
+
+    .about-grid{grid-template-columns:1fr 1fr; margin-top:28px}
+    .list-clean{margin:0;padding-left:18px;color:var(--muted)}
+    .notice-bar{display:grid;gap:12px;margin-top:20px}
+    .notice{padding:14px 16px;border-radius:18px;background:linear-gradient(90deg, rgba(47,143,91,.10), rgba(79,145,198,.10)); border:1px solid rgba(23,50,39,.08); font-weight:700}
+
+    footer{padding:34px 0 52px;color:var(--muted)}
+    .footer-inner{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+
+    .mobile-menu{display:none}
+
+    @media (max-width: 1100px){
+      .hero-wrap,.map-layout,.wide-grid,.impact-grid,.about-grid,.history-grid{grid-template-columns:1fr}
+      .species-grid{grid-template-columns:repeat(2,1fr)}
+      .missions-grid,.zones-grid,.dashboard-grid,.info-grid{grid-template-columns:repeat(2,1fr)}
+      .detail-panel{position:relative; top:auto}
+    }
+
+    @media (max-width: 760px){
+      :root{--header-h:68px}
+      nav ul{display:none}
+      .mobile-menu{display:inline-flex}
+      .hero-kpis,.floating-panel,.missions-grid,.zones-grid,.dashboard-grid,.info-grid,.species-grid,.about-grid,.history-grid,.impact-grid{grid-template-columns:1fr}
+      .hero{padding-top:28px}
+      .hero-card{padding:22px}
+      .mini-map{inset:16px}
+      .floating-panel{left:12px; right:12px; bottom:12px; padding:12px}
+      .fact{grid-template-columns:1fr}
+      .bar-row{grid-template-columns:1fr}
+      .timeline-item{grid-template-columns:1fr}
+      .section{padding:54px 0}
+      .map-head{padding-inline:0}
+      .compare{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="brand-mark">🌿</div>
+        <div>
+          <div>EcoScan Paris</div>
+          <div class="muted" style="font-size:.82rem;font-weight:700">Drone & biodiversité urbaine</div>
+        </div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#accueil">Accueil</a></li>
+          <li><a href="#carte">Carte</a></li>
+          <li><a href="#especes">Espèces</a></li>
+          <li><a href="#dashboard">Dashboard</a></li>
+          <li><a href="#missions">Missions</a></li>
+          <li><a href="#historique">Historique</a></li>
+          <li><a href="#apropos">À propos</a></li>
+        </ul>
+      </nav>
+      <div class="nav-cta">
+        <a class="btn btn-secondary mobile-menu" href="#carte">Carte</a>
+        <a class="btn btn-primary" href="#missions">Agir maintenant</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil">
+      <div class="container hero-wrap">
+        <div class="card hero-card">
+          <span class="pill">🚁 Détection environnementale • Projet scolaire / hackathon</span>
+          <h1>Protéger la biodiversité urbaine grâce à un drone qui repère les plantes invasives.</h1>
+          <p>
+            EcoScan Paris transforme les détections du drone en informations utiles et lisibles : localisation, espèce, niveau d’invasion, historique d’apparition, état actuel et missions citoyennes pour agir rapidement sur le terrain.
+          </p>
+          <div class="hero-actions">
+            <a href="#carte" class="btn btn-primary">Voir la carte des zones infestées</a>
+            <a href="#dashboard" class="btn btn-secondary">Voir le tableau de bord</a>
+          </div>
+          <div class="hero-kpis" id="heroKpis"></div>
+        </div>
+
+        <div class="card hero-card hero-visual">
+          <div class="sky">
+            <div class="cloud c1"></div>
+            <div class="cloud c2"></div>
+          </div>
+          <div class="mini-map">
+            <img src="drone-paris2.png" alt="Vue drone de Paris et zones infestées" />
+          </div>
+          <div class="floating-panel">
+            <div>
+              <div class="eyebrow">Notifications motivantes</div>
+              <div class="note-list" id="heroNotices"></div>
+            </div>
+            <div>
+              <div class="eyebrow">Impact en direct</div>
+              <div class="stat-ring" id="heroMiniStats"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="info-grid">
+          <article class="info-card">
+            <div class="icon">🛰️</div>
+            <h3>Détection par drone</h3>
+            <p>Le drone survole des parcs, berges, friches et zones humides pour repérer automatiquement les espèces invasives et enregistrer leur position.</p>
+          </article>
+          <article class="info-card">
+            <div class="icon">📍</div>
+            <h3>Carte simple et lisible</h3>
+            <p>Chaque plante détectée apparaît sur une visualisation claire de Paris avec des repères colorés, un historique et un état actualisé.</p>
+          </article>
+          <article class="info-card">
+            <div class="icon">🤝</div>
+            <h3>Action citoyenne utile</h3>
+            <p>Les habitants peuvent confirmer une présence, suivre une zone, participer aux retraits et voir concrètement l’impact collectif sur la biodiversité.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="carte">
+      <div class="container">
+        <div class="eyebrow">Visualisation principale</div>
+        <h2 class="section-title">Carte des zones infestées autour de la Tour Eiffel et de Paris</h2>
+        <p class="section-desc">
+          Cette visualisation simule la réception des données du drone. Les repères représentent des foyers détectés dans différents milieux : parc urbain, quais de Seine, bord de rivière, friche urbaine et zone humide.
+        </p>
+
+        <div class="map-layout">
+          <div class="card map-card">
+            <div class="map-head">
+              <div>
+                <strong style="font-size:1.1rem">Vue simplifiée • Tour Eiffel, Champ-de-Mars, quais et espaces verts</strong>
+                <div class="muted" style="font-size:.94rem">Clique sur un repère pour ouvrir une fiche détaillée.</div>
+              </div>
+              <div class="filters" id="speciesFilters"></div>
+            </div>
+
+            <div class="map-scene" id="mapScene">
+              <img src="drone-paris.png" alt="Vue de Paris avec foyers de plantes invasives détectés" />
+            </div>
+            <div class="legend">
+              <div class="legend-item"><span class="dot" style="background:#d59b2d"></span>Herbe de la pampa</div>
+              <div class="legend-item"><span class="dot" style="background:#cf6b43"></span>Renouée du Japon</div>
+              <div class="legend-item"><span class="dot" style="background:#4f91c6"></span>Jussie rampante</div>
+              <div class="legend-item"><span class="dot" style="background:#7b68b5"></span>Buddleia de David</div>
+            </div>
+          </div>
+
+          <aside class="card detail-panel" id="detailPanel">
+            <div class="panel-media" id="panelMedia"></div>
+            <div class="panel-body">
+              <div class="eyebrow">Fiche plante détectée</div>
+              <h3 id="panelName" style="font-size:1.6rem;margin:6px 0 4px">Sélectionne un repère</h3>
+              <div class="muted" id="panelScientific">Les informations détaillées apparaîtront ici.</div>
+              <div class="tag-row" id="panelTags"></div>
+              <div id="panelStatusWrap"></div>
+              <div class="fact-list" id="panelFacts"></div>
+              <h4 style="margin:22px 0 8px">Historique et suivi</h4>
+              <div class="timeline" id="panelTimeline"></div>
+              <h4 style="margin:22px 0 8px">Évolution du foyer</h4>
+              <div class="timeline-mini" id="panelMiniChart"></div>
+              <div style="margin-top:20px; display:flex; gap:10px; flex-wrap:wrap">
+                <button class="btn btn-primary" type="button">Confirmer la présence</button>
+                <button class="btn btn-secondary" type="button">Signaler une intervention</button>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="especes">
+      <div class="container">
+        <div class="eyebrow">Fiches espèce</div>
+        <h2 class="section-title">Comprendre les espèces invasives suivies par EcoScan Paris</h2>
+        <p class="section-desc">Chaque fiche présente une description simple, les milieux concernés, le danger écologique, les précautions et une méthode recommandée pour intervenir ou signaler la plante.</p>
+        <div class="species-grid" id="speciesGrid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="dashboard">
+      <div class="container">
+        <div class="eyebrow">Tableau de bord écologique</div>
+        <h2 class="section-title">Le drone devient un outil de suivi, pas seulement de repérage</h2>
+        <p class="section-desc">Le tableau de bord montre le volume de détection, les retraits, les zones les plus touchées, les espèces dominantes et la progression de restauration visible par quartier.</p>
+
+        <div class="dashboard-grid" id="dashboardMetrics"></div>
+        <div class="wide-grid">
+          <div class="card chart-card">
+            <h3 style="margin:0">Espèces les plus présentes</h3>
+            <div class="muted">Répartition des foyers détectés par le drone</div>
+            <div class="bars" id="speciesBars"></div>
+          </div>
+          <div class="card chart-card">
+            <h3 style="margin:0">Zones restaurées</h3>
+            <div class="muted">Pourcentage de foyers stabilisés ou retirés</div>
+            <div class="donut"></div>
+            <div class="notice-bar">
+              <div class="notice">Votre quartier peut atteindre 60 % de zones restaurées avec 2 interventions supplémentaires.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="missions">
+      <div class="container">
+        <div class="eyebrow">Participation citoyenne</div>
+        <h2 class="section-title">Missions du week-end, badges écologiques et défis collaboratifs</h2>
+        <p class="section-desc">Ici, l’utilisateur ressent que son action sert réellement à quelque chose : chaque confirmation, retrait ou photo envoyée améliore la carte, protège une zone sensible et renforce l’objectif collectif.</p>
+
+        <div class="missions-grid" id="missionsGrid"></div>
+
+        <div class="card card-pad" style="margin-top:18px">
+          <div style="display:flex;justify-content:space-between;gap:18px;align-items:flex-start;flex-wrap:wrap">
+            <div>
+              <h3 style="margin:0 0 10px">Progression citoyenne</h3>
+              <p class="muted" style="max-width:680px;margin:0">Les récompenses sont symboliques : utilité écologique, visibilité de l’impact, progression locale et reconnaissance dans la communauté.</p>
+              <div class="badge-row">
+                <span class="badge">🌿 Sentinelle verte</span>
+                <span class="badge">🏞️ Protecteur du parc</span>
+                <span class="badge">🌊 Gardien de la rivière</span>
+                <span class="badge">🛰️ Éclaireur du drone</span>
+              </div>
+            </div>
+            <div class="card" style="padding:18px; min-width:280px; background:linear-gradient(180deg,#fff,#f7fbf8)">
+              <strong style="display:block;font-size:1.1rem">Messages motivants</strong>
+              <div class="muted" style="margin-top:8px">Une mission citoyenne est ouverte ce samedi près du Champ-de-Mars.</div>
+              <div class="muted" style="margin-top:8px">3 foyers de renouée ont été éliminés dans votre secteur ce mois-ci.</div>
+              <div class="muted" style="margin-top:8px">2 espèces locales ont été mieux protégées grâce aux retraits récents.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="historique">
+      <div class="container">
+        <div class="eyebrow">Historique / suivi</div>
+        <h2 class="section-title">Chronologie claire des détections, confirmations et retraits</h2>
+        <p class="section-desc">Chaque foyer suit une timeline lisible : première détection, confirmation par utilisateur, intervention, retrait, absence constatée ou réapparition.</p>
+
+        <div class="history-grid">
+          <div class="card history-list" id="historyFeed"></div>
+          <div class="card history-list">
+            <h3 style="margin:0 0 12px">Suivi d’une zone sensible</h3>
+            <div class="history-item"><strong>12 mars</strong><p>Première détection de jussie rampante sur le bord de Seine avec photo drone.</p></div>
+            <div class="history-item"><strong>18 mars</strong><p>Confirmation citoyenne et ajout d’un second point de présence en aval.</p></div>
+            <div class="history-item"><strong>24 mars</strong><p>Action locale menée par 4 volontaires, retrait partiel et sécurisation du secteur.</p></div>
+            <div class="history-item"><strong>02 avril</strong><p>Zone déclarée visuellement stable lors du nouveau passage du drone.</p></div>
+            <div class="history-item"><strong>15 avril</strong><p>Réapparition limitée détectée après une période humide, mission de contrôle relancée.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="impact">
+      <div class="container">
+        <div class="eyebrow">Impact</div>
+        <h2 class="section-title">Avant / après, zones sauvées et progrès visibles sur le terrain</h2>
+        <p class="section-desc">Le site ne se contente pas de montrer un problème : il donne à voir l’amélioration réelle d’un lieu après intervention, ce qui renforce la motivation collective.</p>
+
+        <div class="impact-grid">
+          <div class="card before-after">
+            <h3 style="margin:0">Avant / après • Quai végétalisé</h3>
+            <div class="compare">
+              <div class="scene-box">
+                <div class="label">Avant</div>
+                <div class="scene" id="beforeScene"></div>
+              </div>
+              <div class="scene-box">
+                <div class="label">Après</div>
+                <div class="scene" id="afterScene"></div>
+              </div>
+            </div>
+          </div>
+          <div class="card before-after">
+            <h3 style="margin:0 0 12px">Impact mesuré</h3>
+            <div class="history-item"><strong>18 foyers</strong><p>de plantes invasives supprimés ou stabilisés ce mois-ci dans Paris.</p></div>
+            <div class="history-item"><strong>40 %</strong><p>de restauration observée sur une zone humide suivie par le drone.</p></div>
+            <div class="history-item"><strong>2 espèces locales</strong><p>mieux protégées grâce à la réduction des foyers invasifs sur les berges.</p></div>
+            <div class="history-item"><strong>62 %</strong><p>des interventions citoyennes ont été validées par une nouvelle observation drone.</p></div>
+          </div>
+        </div>
+
+        <div class="zones-grid" id="zonesGrid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="apropos">
+      <div class="container">
+        <div class="eyebrow">À propos du projet</div>
+        <h2 class="section-title">Comment le drone aide à protéger la biodiversité locale</h2>
+        <p class="section-desc">EcoScan Paris montre comment une surveillance environnementale simple, pédagogique et visuelle peut aider à mieux repérer, suivre et réduire les plantes invasives dans un environnement urbain dense.</p>
+
+        <div class="about-grid">
+          <article class="card card-pad">
+            <h3 style="margin-top:0">Rôle du drone</h3>
+            <ul class="list-clean">
+              <li>survoler des zones ciblées de Paris ;</li>
+              <li>détecter des foyers de plantes invasives ;</li>
+              <li>enregistrer une localisation et une date ;</li>
+              <li>fournir une image et un niveau d’invasion ;</li>
+              <li>alimenter automatiquement l’interface de suivi.</li>
+            </ul>
+          </article>
+          <article class="card card-pad">
+            <h3 style="margin-top:0">Base de données simulée</h3>
+            <p class="muted">Le site prévoit une structure simple pour stocker les informations utiles :</p>
+            <ul class="list-clean">
+              <li>identifiant du foyer ;</li>
+              <li>type de plante invasive ;</li>
+              <li>coordonnées GPS ;</li>
+              <li>date de détection ;</li>
+              <li>état actuel ;</li>
+              <li>historique des changements ;</li>
+              <li>photos drone ;</li>
+              <li>niveau d’invasion ;</li>
+              <li>signalements citoyens ;</li>
+              <li>interventions réalisées.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="card card-pad" style="margin-top:18px">
+          <h3 style="margin-top:0">Pourquoi ce projet semble utile et réel</h3>
+          <p class="muted" style="margin-bottom:0">
+            L’interface relie directement le travail du drone à des informations utiles pour le terrain : où la plante se trouve, dans quel état elle est, comment elle évolue et quelle action citoyenne est pertinente. L’objectif final est clair : protéger les espaces verts, les berges et les milieux urbains sensibles en mobilisant les habitants autour d’un impact visible.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong>EcoScan Paris</strong>
+        <div>Projet scolaire sur la biodiversité, les drones et la lutte contre les plantes invasives.</div>
+      </div>
+      <div>HTML • CSS • JavaScript • fichier unique prêt pour une démo locale</div>
+    </div>
+  </footer>
+
+  <script>
+    const speciesMeta = {
+      pampa: {
+        key: 'pampa',
+        common: 'Herbe de la pampa',
+        scientific: 'Cortaderia selloana',
+        color: '#d59b2d',
+        icon: '🌾',
+        danger: 'Colonise rapidement les espaces ouverts, concurrence la flore locale et complique l’entretien des milieux urbains.',
+        characteristics: 'Touffes très volumineuses, longues feuilles coupantes, plumeaux visibles et dissémination rapide des graines.',
+        removal: 'Intervention manuelle avec équipement de protection, extraction de la souche et suivi régulier des repousses.',
+        precautions: 'Attention aux feuilles coupantes et à la dispersion des graines pendant la manipulation.'
+      },
+      renouee: {
+        key: 'renouee',
+        common: 'Renouée du Japon',
+        scientific: 'Reynoutria japonica',
+        color: '#cf6b43',
+        icon: '🪴',
+        danger: 'Forme des massifs denses qui étouffent d’autres espèces et fragilisent certains milieux riverains.',
+        characteristics: 'Tiges robustes, croissance très rapide, rhizomes persistants, forte capacité de recolonisation.',
+        removal: 'Arrachage très encadré, gestion stricte des résidus végétaux et suivi long terme du secteur.',
+        precautions: 'Ne pas déplacer de fragments de rhizomes, éviter toute dissémination lors du chantier.'
+      },
+      jussie: {
+        key: 'jussie',
+        common: 'Jussie rampante',
+        scientific: 'Ludwigia peploides',
+        color: '#4f91c6',
+        icon: '💧',
+        danger: 'Peut recouvrir la surface des eaux calmes, gêner la circulation de l’eau et réduire la diversité du milieu aquatique.',
+        characteristics: 'Plante aquatique flottante ou rampante, tiges étalées, croissance favorisée en zone humide.',
+        removal: 'Retrait ciblé en milieu humide, collecte complète des fragments et contrôle fréquent du plan d’eau.',
+        precautions: 'Intervenir avec prudence en berge humide, éviter de laisser des fragments dans l’eau.'
+      },
+      buddleia: {
+        key: 'buddleia',
+        common: 'Buddleia de David',
+        scientific: 'Buddleja davidii',
+        color: '#7b68b5',
+        icon: '🌸',
+        danger: 'Occupe rapidement les friches et interstices urbains, empêchant l’installation d’autres végétations locales.',
+        characteristics: 'Arbuste très adaptable, floraison abondante, colonisation facile des substrats perturbés.',
+        removal: 'Coupe avant montée en graines, dessouchage si nécessaire et replantation d’espèces locales.',
+        precautions: 'Limiter toute dispersion des graines et surveiller les repousses sur les zones ouvertes.'
+      }
+    };
+
+    const plants = [
+      {
+        id:'ECP-001',
+        species:'pampa',
+        location:'Champ-de-Mars, bord sud',
+        gps:'48.8547, 2.2963',
+        detectionDate:'12 mars 2026',
+        zone:'Champ-de-Mars',
+        env:'Parc urbain',
+        invasion:'Élevé',
+        state:'present',
+        stateLabel:'présente',
+        x:40, y:58,
+        userReports:9,
+        interventions:1,
+        photos:2,
+        monthTrend:[80,72,58,44],
+        statusText:'Foyer encore actif, dispersion surveillée par drone.',
+        history:[
+          {date:'12 mars', title:'Première détection', text:'Touffe dense repérée par le drone avec plumeaux visibles.'},
+          {date:'18 mars', title:'Confirmation citoyenne', text:'Deux utilisateurs confirment la présence près de l’allée.'},
+          {date:'25 mars', title:'Intervention locale', text:'Retrait partiel autour du massif principal.'},
+          {date:'09 avril', title:'Suivi de reprise', text:'Repousses observées sur une petite zone périphérique.'}
+        ]
+      },
+      {
+        id:'ECP-002',
+        species:'renouee',
+        location:'Quais de Seine, rive gauche',
+        gps:'48.8588, 2.3017',
+        detectionDate:'08 mars 2026',
+        zone:'Quais de Seine',
+        env:'Bord de rivière',
+        invasion:'Très élevé',
+        state:'processing',
+        stateLabel:'en cours de traitement',
+        x:69, y:64,
+        userReports:14,
+        interventions:3,
+        photos:4,
+        monthTrend:[95,82,67,49],
+        statusText:'Traitement en cours avec surveillance renforcée des rhizomes.',
+        history:[
+          {date:'08 mars', title:'Détection initiale', text:'Massif linéaire repéré sur la berge.'},
+          {date:'15 mars', title:'Signalement renforcé', text:'Extension du foyer confirmée par des habitants.'},
+          {date:'24 mars', title:'Intervention citoyenne', text:'Début du chantier d’extraction encadré.'},
+          {date:'05 avril', title:'Contrôle drone', text:'Réduction visible mais foyer encore présent.'}
+        ]
+      },
+      {
+        id:'ECP-003',
+        species:'jussie',
+        location:'Bras calme de Seine, zone humide urbaine',
+        gps:'48.8609, 2.3122',
+        detectionDate:'12 mars 2026',
+        zone:'Bord de rivière',
+        env:'Zone humide',
+        invasion:'Moyen',
+        state:'returned',
+        stateLabel:'réapparue',
+        x:80, y:57,
+        userReports:6,
+        interventions:2,
+        photos:3,
+        monthTrend:[60,40,20,36],
+        statusText:'Réapparition partielle après une période humide.',
+        history:[
+          {date:'12 mars', title:'Première détection', text:'Nappe végétale flottante observée.'},
+          {date:'18 mars', title:'Confirmation', text:'Présence confirmée par photo au sol.'},
+          {date:'02 avril', title:'Zone retirée', text:'Absence visuelle après intervention.'},
+          {date:'15 avril', title:'Réapparition', text:'Petits fragments détectés lors d’un nouveau survol.'}
+        ]
+      },
+      {
+        id:'ECP-004',
+        species:'buddleia',
+        location:'Friche urbaine proche du périphérique',
+        gps:'48.8456, 2.2851',
+        detectionDate:'04 mars 2026',
+        zone:'Friche urbaine',
+        env:'Friche',
+        invasion:'Modéré',
+        state:'removed',
+        stateLabel:'retirée',
+        x:22, y:78,
+        userReports:4,
+        interventions:2,
+        photos:2,
+        monthTrend:[42,28,12,6],
+        statusText:'Zone stabilisée après retrait et suivi.',
+        history:[
+          {date:'04 mars', title:'Détection drone', text:'Arbuste invasif repéré en bord de friche.'},
+          {date:'11 mars', title:'Confirmation locale', text:'Signalement confirmé par un riverain.'},
+          {date:'19 mars', title:'Retrait', text:'Intervention locale réalisée avec évacuation des déchets.'},
+          {date:'03 avril', title:'Absence observée', text:'Aucune reprise visible lors du passage suivant.'}
+        ]
+      },
+      {
+        id:'ECP-005',
+        species:'pampa',
+        location:'Parc urbain nord-ouest',
+        gps:'48.8680, 2.3181',
+        detectionDate:'16 mars 2026',
+        zone:'Parc urbain',
+        env:'Parc urbain',
+        invasion:'Faible',
+        state:'processing',
+        stateLabel:'en cours de traitement',
+        x:74, y:28,
+        userReports:3,
+        interventions:1,
+        photos:1,
+        monthTrend:[32,30,22,16],
+        statusText:'Petite touffe isolée sous surveillance.',
+        history:[
+          {date:'16 mars', title:'Détection', text:'Foyer ponctuel détecté près d’un chemin piéton.'},
+          {date:'22 mars', title:'Signalement', text:'Un utilisateur confirme la présence.'},
+          {date:'30 mars', title:'Prise en charge', text:'Intervention programmée par une équipe locale.'}
+        ]
+      },
+      {
+        id:'ECP-006',
+        species:'renouee',
+        location:'Abords de la Tour Eiffel',
+        gps:'48.8582, 2.2945',
+        detectionDate:'21 mars 2026',
+        zone:'Tour Eiffel et alentours',
+        env:'Bord d’allée',
+        invasion:'Moyen',
+        state:'present',
+        stateLabel:'présente',
+        x:53, y:49,
+        userReports:5,
+        interventions:0,
+        photos:2,
+        monthTrend:[54,54,54,54],
+        statusText:'Nouveau foyer à confirmer par intervention de proximité.',
+        history:[
+          {date:'21 mars', title:'Détection récente', text:'Massif compact repéré près d’une zone piétonne.'},
+          {date:'23 mars', title:'Alerte locale', text:'Notification envoyée aux utilisateurs du secteur.'}
+        ]
+      }
+    ];
+
+    const missions = [
+      {
+        title:'Mission du week-end : repérer les herbes de la pampa',
+        desc:'Inspecter les abords du Champ-de-Mars et confirmer les foyers déjà visibles sur la carte.',
+        tag1:'Samedi 10h', tag2:'Champ-de-Mars', tag3:'Niveau débutant'
+      },
+      {
+        title:'Action berges : suivi de la renouée du Japon',
+        desc:'Participer à une sortie de contrôle sur les quais pour documenter l’évolution du foyer traité.',
+        tag1:'Dimanche 14h', tag2:'Quais de Seine', tag3:'Suivi terrain'
+      },
+      {
+        title:'Zone humide à protéger',
+        desc:'Observer la réapparition de jussie rampante et envoyer des photos après passage sur place.',
+        tag1:'En continu', tag2:'Bord de rivière', tag3:'Photo requise'
+      }
+    ];
+
+    const savedZones = [
+      {name:'Berge ouest stabilisée', progress:72, text:'La zone a retrouvé une meilleure circulation de l’eau après réduction du foyer de jussie.'},
+      {name:'Friche urbaine nord', progress:88, text:'Le buddleia a été retiré et la repousse reste limitée lors des derniers survols.'},
+      {name:'Parc de proximité', progress:54, text:'La pampa a reculé, mais un contrôle complémentaire est encore nécessaire.'}
+    ];
+
+    function statusClass(state){
+      return ({present:'present', processing:'processing', removed:'removed', returned:'returned'})[state] || 'present';
+    }
+
+    function makePlantSVG(type){
+      const meta = speciesMeta[type];
+      const color = encodeURIComponent(meta.color);
+      const accent = encodeURIComponent('#173227');
+      const light = encodeURIComponent('#eef7ef');
+      const secondary = encodeURIComponent('#cfe7d7');
+      const shapes = {
+        pampa:`<path d="M160 210 C175 120 220 96 240 210" fill="${color}" opacity=".78"/><path d="M210 210 C225 112 270 92 290 210" fill="${color}" opacity=".82"/><path d="M260 210 C275 126 320 100 340 210" fill="${color}" opacity=".72"/><path d="M240 210 L246 290" stroke="${accent}" stroke-width="8" stroke-linecap="round"/><path d="M300 210 L306 290" stroke="${accent}" stroke-width="8" stroke-linecap="round"/><path d="M180 210 L186 290" stroke="${accent}" stroke-width="8" stroke-linecap="round"/><path d="M150 290 C210 270 280 278 350 290" stroke="${accent}" stroke-width="8" fill="none" stroke-linecap="round"/>`,
+        renouee:`<path d="M180 286 C190 250 210 220 230 194" stroke="${accent}" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M230 194 C210 172 174 166 156 182 C174 196 206 204 230 194" fill="${color}"/><path d="M230 226 C255 204 294 198 312 214 C294 230 260 238 230 226" fill="${color}"/><path d="M236 286 C246 248 272 220 294 192" stroke="${accent}" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M294 192 C270 170 236 166 216 180 C234 198 268 204 294 192" fill="${secondary}"/><path d="M294 224 C320 200 356 198 374 214 C352 232 320 238 294 224" fill="${color}" opacity=".86"/>`,
+        jussie:`<ellipse cx="184" cy="242" rx="52" ry="22" fill="${color}" opacity=".88"/><ellipse cx="256" cy="210" rx="58" ry="24" fill="${color}" opacity=".82"/><ellipse cx="316" cy="250" rx="56" ry="22" fill="${color}" opacity=".88"/><path d="M122 286 C182 250 244 236 374 250" stroke="${accent}" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="204" cy="200" r="10" fill="${accent}"/><circle cx="308" cy="218" r="10" fill="${accent}"/><circle cx="254" cy="258" r="10" fill="${accent}"/>`,
+        buddleia:`<path d="M254 288 L254 188" stroke="${accent}" stroke-width="10" stroke-linecap="round"/><ellipse cx="216" cy="218" rx="34" ry="62" fill="${color}" opacity=".84"/><ellipse cx="256" cy="186" rx="32" ry="60" fill="${color}" opacity=".92"/><ellipse cx="296" cy="222" rx="34" ry="62" fill="${color}" opacity=".84"/><circle cx="212" cy="154" r="12" fill="${secondary}"/><circle cx="256" cy="128" r="12" fill="${secondary}"/><circle cx="300" cy="154" r="12" fill="${secondary}"/>`
+      };
+      return `data:image/svg+xml;utf8,${encodeURIComponent(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 320">
+          <rect width="520" height="320" fill="${light}"/>
+          <rect y="250" width="520" height="70" fill="${secondary}"/>
+          ${shapes[type]}
+          <text x="24" y="42" font-size="22" font-family="Arial, sans-serif" font-weight="700" fill="${accent}">${meta.common}</text>
+          <text x="24" y="68" font-size="14" font-family="Arial, sans-serif" fill="${accent}">${meta.scientific}</text>
+        </svg>
+      `)}`;
+    }
+
+    function plantImageFilename(type){
+  return ({
+    pampa:'Herbe de la pampa.png',
+    renouee:'Renouée du Japon.png',
+    jussie:'Jussie rampante.png',
+    buddleia:'Buddleia de David.png'
+  })[type];
+}
+
+function createPlantIllustration(type){
+  const filename = plantImageFilename(type);
+  return `<img class="plant-illustration" alt="${speciesMeta[type].common}" src="${encodeURI(filename)}">`;
+}
+
+    function renderHero(){
+      const total = plants.length;
+      const removed = plants.filter(p => p.state === 'removed').length;
+      const watch = plants.filter(p => p.state === 'present' || p.state === 'returned').length;
+      document.getElementById('heroKpis').innerHTML = `
+        <div class="kpi"><strong>${total}</strong><span>foyers détectés</span></div>
+        <div class="kpi"><strong>${removed}</strong><span>foyers retirés</span></div>
+        <div class="kpi"><strong>${watch}</strong><span>zones à surveiller</span></div>
+      `;
+
+      const notices = [
+        'Une nouvelle herbe de la pampa a été détectée près de chez vous.',
+        'Votre quartier peut atteindre 60 % de zones restaurées.',
+        'Une mission citoyenne est ouverte ce samedi sur les quais.'
+      ];
+      document.getElementById('heroNotices').innerHTML = notices.map(n => `<div class="note">🌱 <span>${n}</span></div>`).join('');
+
+      document.getElementById('heroMiniStats').innerHTML = `
+        <div class="mini-stat"><strong>18</strong><span class="muted">interventions validées</span></div>
+        <div class="mini-stat"><strong>40 %</strong><span class="muted">zone humide restaurée</span></div>
+        <div class="mini-stat"><strong>3</strong><span class="muted">missions locales ouvertes</span></div>
+        <div class="mini-stat"><strong>2</strong><span class="muted">espèces locales mieux protégées</span></div>
+      `;
+    }
+
+    function renderFilters(){
+      const filtersWrap = document.getElementById('speciesFilters');
+      const opts = [
+        {key:'all', label:'Toutes'},
+        {key:'pampa', label:'Herbe de la pampa'},
+        {key:'renouee', label:'Renouée du Japon'},
+        {key:'jussie', label:'Jussie rampante'},
+        {key:'buddleia', label:'Buddleia'}
+      ];
+      filtersWrap.innerHTML = opts.map((o, i) => `<button class="filter-btn ${i===0 ? 'active' : ''}" data-filter="${o.key}">${o.label}</button>`).join('');
+    }
+
+    let activeFilter = 'all';
+    let activePlantId = plants[0].id;
+
+    function renderMapPins(){
+      const scene = document.getElementById('mapScene');
+      scene.querySelectorAll('.pin').forEach(el => el.remove());
+      plants
+        .filter(p => activeFilter === 'all' || p.species === activeFilter)
+        .forEach(plant => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `pin ${plant.species} ${plant.id === activePlantId ? 'active' : ''}`;
+          btn.style.left = `${plant.x}%`;
+          btn.style.top = `${plant.y}%`;
+          btn.title = speciesMeta[plant.species].common;
+          btn.innerHTML = speciesMeta[plant.species].icon;
+          btn.addEventListener('click', () => {
+            activePlantId = plant.id;
+            renderMapPins();
+            renderDetailPanel(plant.id);
+          });
+          scene.appendChild(btn);
+        });
+    }
+
+    function renderDetailPanel(plantId){
+      const plant = plants.find(p => p.id === plantId) || plants[0];
+      const meta = speciesMeta[plant.species];
+      document.getElementById('panelMedia').innerHTML = createPlantIllustration(plant.species);
+      document.getElementById('panelName').textContent = meta.common;
+      document.getElementById('panelScientific').textContent = meta.scientific;
+      document.getElementById('panelTags').innerHTML = `
+        <span class="tag">${plant.id}</span>
+        <span class="tag">${plant.zone}</span>
+        <span class="tag">${plant.env}</span>
+        <span class="tag">${plant.invasion}</span>
+      `;
+      document.getElementById('panelStatusWrap').innerHTML = `<span class="status ${statusClass(plant.state)}">● ${plant.stateLabel}</span>`;
+      document.getElementById('panelFacts').innerHTML = `
+        <div class="fact"><strong>Date de détection</strong><span>${plant.detectionDate}</span></div>
+        <div class="fact"><strong>Localisation</strong><span>${plant.location}</span></div>
+        <div class="fact"><strong>Coordonnées GPS</strong><span>${plant.gps}</span></div>
+        <div class="fact"><strong>Caractéristiques</strong><span>${meta.characteristics}</span></div>
+        <div class="fact"><strong>Danger écologique</strong><span>${meta.danger}</span></div>
+        <div class="fact"><strong>État actuel</strong><span>${plant.statusText}</span></div>
+      `;
+      document.getElementById('panelTimeline').innerHTML = plant.history.map(item => `
+        <div class="timeline-item">
+          <div class="timeline-date">${item.date}</div>
+          <div class="timeline-card"><strong>${item.title}</strong><br><small>${item.text}</small></div>
+        </div>
+      `).join('');
+      document.getElementById('panelMiniChart').innerHTML = plant.monthTrend.map((v,i) => `
+        <div class="bar" style="height:${Math.max(v,16)}px;background:linear-gradient(180deg, ${meta.color}, #173227)"><span>${['M1','M2','M3','M4'][i]}</span></div>
+      `).join('');
+    }
+
+    function renderSpeciesCards(){
+      const wrap = document.getElementById('speciesGrid');
+      const grouped = Object.values(speciesMeta).map(meta => {
+        const related = plants.filter(p => p.species === meta.key);
+        const zones = [...new Set(related.map(p => p.zone))].join(' • ');
+        return `
+          <article class="card species-card">
+            <div class="species-cover">${createPlantIllustration(meta.key)}</div>
+            <div class="species-body">
+              <h3>${meta.common}</h3>
+              <div class="muted" style="margin-bottom:10px">${meta.scientific}</div>
+              <p>${meta.danger}</p>
+              <div class="species-meta">
+                <span class="tag">${related.length} foyer(s)</span>
+                <span class="tag">${zones || 'zone à préciser'}</span>
+              </div>
+              <div class="fact-list" style="margin-top:16px">
+                <div class="fact"><strong>Caractéristiques</strong><span>${meta.characteristics}</span></div>
+                <div class="fact"><strong>Méthode conseillée</strong><span>${meta.removal}</span></div>
+                <div class="fact"><strong>Précautions</strong><span>${meta.precautions}</span></div>
+              </div>
+            </div>
+          </article>
+        `;
+      });
+      wrap.innerHTML = grouped.join('');
+    }
+
+    function renderDashboard(){
+      const total = plants.length;
+      const removed = plants.filter(p => p.state === 'removed').length;
+      const frequent = Object.entries(plants.reduce((acc,p)=>{acc[p.species]=(acc[p.species]||0)+1;return acc;},{})).sort((a,b)=>b[1]-a[1])[0];
+      const watch = plants.filter(p => p.state !== 'removed').length;
+      document.getElementById('dashboardMetrics').innerHTML = `
+        <div class="card metric"><strong>${total}</strong><div>plantes invasives détectées</div><div class="trend">+2 cette semaine</div></div>
+        <div class="card metric"><strong>${removed}</strong><div>plantes retirées</div><div class="trend">validation drone en hausse</div></div>
+        <div class="card metric"><strong>${watch}</strong><div>zones à surveiller</div><div class="trend">priorité : berges et parcs</div></div>
+        <div class="card metric"><strong>${speciesMeta[frequent[0]].common}</strong><div>espèce la plus présente</div><div class="trend">${frequent[1]} foyers</div></div>
+      `;
+      const counts = Object.entries(plants.reduce((acc,p)=>{acc[p.species]=(acc[p.species]||0)+1;return acc;},{})).sort((a,b)=>b[1]-a[1]);
+      const max = Math.max(...counts.map(([,v])=>v));
+      document.getElementById('speciesBars').innerHTML = counts.map(([key,val]) => `
+        <div class="bar-row">
+          <div>${speciesMeta[key].common}</div>
+          <div class="bar-track"><div class="bar-fill" style="width:${(val/max)*100}%"></div></div>
+          <div style="font-weight:800">${val}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderMissions(){
+      document.getElementById('missionsGrid').innerHTML = missions.map(m => `
+        <article class="card mission">
+          <span class="pill" style="margin-bottom:12px">🌍 Mission locale</span>
+          <h3>${m.title}</h3>
+          <p>${m.desc}</p>
+          <div class="meta">
+            <span class="tag">${m.tag1}</span>
+            <span class="tag">${m.tag2}</span>
+            <span class="tag">${m.tag3}</span>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderHistory(){
+      const feed = [
+        {date:'Aujourd’hui', text:'Une nouvelle herbe de la pampa a été détectée près du parc urbain nord-ouest.'},
+        {date:'Hier', text:'Votre quartier a supprimé 3 foyers de renouée ce mois-ci.'},
+        {date:'Cette semaine', text:'Une mission citoyenne a permis de sécuriser une zone humide à 40 %.'},
+        {date:'Cette semaine', text:'Deux espèces locales ont bénéficié de la réduction des foyers sur les berges.'}
+      ];
+      document.getElementById('historyFeed').innerHTML = `<h3 style="margin:0 0 12px">Fil des interventions</h3>` + feed.map(item => `
+        <div class="history-item"><strong>${item.date}</strong><p>${item.text}</p></div>
+      `).join('');
+    }
+
+    function renderImpact(){
+      const beforeSvg = `data:image/svg+xml;utf8,${encodeURIComponent(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 220">
+          <rect width="520" height="220" fill="#eef6ef"/>
+          <rect y="156" width="520" height="64" fill="#cfe7d7"/>
+          <rect x="0" y="118" width="520" height="24" fill="#76afd7"/>
+          <path d="M90 156 C110 102 130 80 152 156" fill="#d59b2d"/><path d="M160 156 C178 88 204 74 226 156" fill="#d59b2d"/><path d="M236 156 C252 100 278 82 296 156" fill="#d59b2d"/>
+          <path d="M330 156 C348 112 376 92 392 156" fill="#cf6b43"/><path d="M392 156 C408 108 432 90 448 156" fill="#cf6b43"/>
+          <text x="24" y="30" font-family="Arial" font-size="18" font-weight="700" fill="#173227">Zone envahie avant intervention</text>
+        </svg>
+      `)}`;
+      const afterSvg = `data:image/svg+xml;utf8,${encodeURIComponent(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 220">
+          <rect width="520" height="220" fill="#eef6ef"/>
+          <rect y="156" width="520" height="64" fill="#cfe7d7"/>
+          <rect x="0" y="118" width="520" height="24" fill="#76afd7"/>
+          <circle cx="116" cy="148" r="14" fill="#2f8f5b"/><circle cx="160" cy="142" r="18" fill="#58b67f"/><circle cx="226" cy="150" r="14" fill="#4fa56d"/>
+          <circle cx="332" cy="148" r="16" fill="#2f8f5b"/><circle cx="392" cy="142" r="19" fill="#58b67f"/><circle cx="448" cy="150" r="13" fill="#4fa56d"/>
+          <text x="24" y="30" font-family="Arial" font-size="18" font-weight="700" fill="#173227">Zone plus ouverte après retrait ciblé</text>
+        </svg>
+      `)}`;
+      document.getElementById('beforeScene').innerHTML = `<img alt="Avant intervention" src="${beforeSvg}">`;
+      document.getElementById('afterScene').innerHTML = `<img alt="Après intervention" src="${afterSvg}">`;
+
+      document.getElementById('zonesGrid').innerHTML = savedZones.map(z => `
+        <article class="card zone-card">
+          <div class="eyebrow">Zone sauvée</div>
+          <h3 style="margin:8px 0">${z.name}</h3>
+          <p class="muted">${z.text}</p>
+          <div class="progress-track"><div class="progress-fill" style="width:${z.progress}%"></div></div>
+          <div style="margin-top:8px;font-weight:800">${z.progress}% restauré</div>
+        </article>
+      `).join('');
+    }
+
+    function bindFilterEvents(){
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeFilter = btn.dataset.filter;
+          const visible = plants.filter(p => activeFilter === 'all' || p.species === activeFilter);
+          activePlantId = visible[0] ? visible[0].id : plants[0].id;
+          renderMapPins();
+          renderDetailPanel(activePlantId);
+        });
+      });
+    }
+
+    renderHero();
+    renderFilters();
+    renderMapPins();
+    renderDetailPanel(activePlantId);
+    renderSpeciesCards();
+    renderDashboard();
+    renderMissions();
+    renderHistory();
+    renderImpact();
+    bindFilterEvents();
+  </script>
+</body>
+</html>
