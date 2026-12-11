@@ -1,0 +1,84 @@
+<%- include('../partials/top', { metaDescription: category ? category.description : null }) %>
+<% const im = category ? tileImg[category.slug] : null; const act = [].concat(f.visco.map(v => ['visco', v, v]), f.base.map(v => ['base', v, v]), f.norme.map(v => ['norme', v, v])); %>
+<section class="page-head" style="<%= category ? '--c:' + category.color : '' %>">
+  <div class="container">
+    <div class="crumbs"><a href="/">Accueil</a> › <% if (category) { %><a href="/produits">Produits</a> › <%= category.name %><% } else { %>Produits<% } %></div>
+    <h1><%= title %></h1>
+    <% if (category) { %><p><%= category.description %></p><% } else if (!f.q) { %><p>L'ensemble de la gamme <%= settings.brand %> : huiles moteur, transmissions, hydrauliques, graisses et fluides d'entretien.</p><% } %>
+  </div>
+  <% if (im) { %><img class="head-img" src="<%= im %>" alt="" width="150" height="212"><% } %>
+</section>
+
+<div class="container catalog-pro">
+  <aside class="facets" id="facets" aria-label="Filtres">
+    <div class="facets-head"><b>Filtrer</b><button type="button" class="drawer-close" id="facetsClose" aria-label="Fermer"><svg class="icon"><use href="#i-close"/></svg></button></div>
+    <form method="get" data-facet-form>
+      <% if (query.q) { %><input type="hidden" name="q" value="<%= query.q %>"><% } %>
+      <% if (query.categorie) { %><input type="hidden" name="categorie" value="<%= query.categorie %>"><% } %>
+      <% if (f.sort) { %><input type="hidden" name="tri" value="<%= f.sort %>"><% } %>
+
+      <details class="facet" open>
+        <summary>Gamme</summary>
+        <ul class="facet-links">
+          <li><a href="/produits<%= f.q ? '?q=' + encodeURIComponent(f.q) : '' %>" class="<%= !category ? 'active' : '' %>">Toutes les gammes</a></li>
+          <% navCategories.forEach(c => { %><li><a href="/categorie/<%= c.slug %>" class="<%= category && category.id === c.id ? 'active' : '' %>"><%= c.name %></a></li><% }) %>
+        </ul>
+      </details>
+      <% const groups = [['visco', 'Grade / viscosité', facets.visco], ['base', 'Type de produit', facets.base], ['norme', 'Normes & homologations', facets.norme]]; %>
+      <% groups.forEach(([key, label, list]) => { if (list.length < 1 || (list.length < 2 && !f[key].length)) return; %>
+      <details class="facet" open>
+        <summary><%= label %></summary>
+        <ul class="facet-checks">
+          <% list.forEach(([val, n]) => { %>
+          <li><label><input type="checkbox" name="<%= key %>" value="<%= val %>" <%= f[key].includes(val) ? 'checked' : '' %>><span><%= val %></span><em><%= n %></em></label></li>
+          <% }) %>
+        </ul>
+      </details>
+      <% }) %>
+      <noscript><button class="btn btn-dark btn-sm" type="submit">Appliquer</button></noscript>
+    </form>
+    <div class="facet-help">
+      <b>Un doute sur la viscosité ?</b>
+      <p>Nos conseillers vous recommandent la bonne référence pour votre moteur.</p>
+      <a href="https://wa.me/<%= settings.whatsapp %>" target="_blank" rel="noopener" class="btn btn-primary btn-sm btn-block">Demander conseil</a>
+    </div>
+    <button type="button" class="btn btn-dark btn-block facets-apply" id="facetsApply">Appliquer les filtres</button>
+  </aside>
+
+  <div>
+    <div class="toolbar">
+      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+        <button type="button" class="btn btn-outline btn-sm filter-open" id="filterOpen"><svg class="icon"><use href="#i-menu"/></svg> Filtres<%= act.length ? ' (' + act.length + ')' : '' %></button>
+        <span class="muted"><b><%= products.length %></b> produit<%= products.length > 1 ? 's' : '' %><% if (f.q) { %> pour « <%= f.q %> »<% } %></span>
+      </div>
+      <form method="get">
+        <% if (query.q) { %><input type="hidden" name="q" value="<%= query.q %>"><% } %>
+        <% if (query.categorie) { %><input type="hidden" name="categorie" value="<%= query.categorie %>"><% } %>
+        <% f.visco.forEach(v => { %><input type="hidden" name="visco" value="<%= v %>"><% }) %><% f.base.forEach(v => { %><input type="hidden" name="base" value="<%= v %>"><% }) %><% f.norme.forEach(v => { %><input type="hidden" name="norme" value="<%= v %>"><% }) %>
+        <label class="sr-only" for="tri">Trier</label>
+        <select name="tri" id="tri" data-autosubmit>
+          <option value="">Pertinence</option>
+          <option value="prix_asc" <%= f.sort === 'prix_asc' ? 'selected' : '' %>>Prix croissant</option>
+          <option value="prix_desc" <%= f.sort === 'prix_desc' ? 'selected' : '' %>>Prix décroissant</option>
+          <option value="nom" <%= f.sort === 'nom' ? 'selected' : '' %>>Nom A → Z</option>
+        </select>
+      </form>
+    </div>
+    <% if (act.length) { %>
+    <div class="active-filters">
+      <% act.forEach(([k, v, label]) => { %><a class="chip" href="<%= qsWithout(query, k, v) || '?' %>"><%= label %> <svg class="icon"><use href="#i-close"/></svg></a><% }) %>
+      <a class="clear" href="<%= qsWithout({ q: query.q, categorie: query.categorie, tri: query.tri }, '') || '?' %>">Tout effacer</a>
+    </div>
+    <% } %>
+    <% if (products.length) { %>
+      <div class="product-grid"><% products.forEach(p => { %><%- include('../partials/product-card', { p }) %><% }) %></div>
+    <% } else { %>
+      <div class="empty">
+        <h3>Aucun produit ne correspond à ces filtres</h3>
+        <p class="muted">Retirez un filtre ou contactez-nous : nous avons sûrement la solution.</p>
+        <a href="<%= qsWithout({ q: query.q, categorie: query.categorie }, '') || '?' %>" class="btn btn-dark">Réinitialiser les filtres</a>
+      </div>
+    <% } %>
+  </div>
+</div>
+<%- include('../partials/bottom') %>

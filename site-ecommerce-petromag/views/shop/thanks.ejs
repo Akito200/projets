@@ -1,0 +1,36 @@
+<%- include('../partials/top') %>
+<div class="container" style="max-width:820px">
+  <div class="success-hero">
+    <div class="success-icon"><svg class="icon"><use href="#i-check"/></svg></div>
+    <h1>Merci <%= order.first_name %>, votre commande est enregistrée !</h1>
+    <p class="muted">Conservez votre numéro de commande. Un conseiller Petromag vous appellera au <b><%= order.phone %></b> pour la confirmer.</p>
+    <div class="order-number"><%= order.number %></div>
+  </div>
+  <% if (order.payment_method === 'virement') { %>
+  <div class="card mt-3" style="border-color:var(--gold)">
+    <h3>Coordonnées bancaires pour le virement</h3>
+    <p style="white-space:pre-line;margin:0"><%= settings.bank_details %></p>
+    <p class="mt-1 mb-0"><b>Montant :</b> <%= h.money(order.total) %> · <b>Référence à indiquer :</b> <%= order.number %></p>
+  </div>
+  <% } %>
+  <div class="card mt-3">
+    <h3>Récapitulatif</h3>
+    <div class="table-wrap"><table class="data">
+      <thead><tr><th>Produit</th><th>Qté</th><th style="text-align:right">Total</th></tr></thead>
+      <tbody>
+        <% items.forEach(i => { %><tr><td><%= i.name %> <span class="muted">— <%= i.variant_label %></span></td><td><%= i.quantity %></td><td style="text-align:right"><%= h.money(i.line_total) %></td></tr><% }) %>
+        <tr><td colspan="2" style="text-align:right">Livraison</td><td style="text-align:right"><%= order.shipping ? h.money(order.shipping) : 'Offerte' %></td></tr>
+        <tr><td colspan="2" style="text-align:right"><b>Total TTC</b></td><td style="text-align:right"><b><%= h.money(order.total) %></b></td></tr>
+      </tbody>
+    </table></div>
+    <div class="form-grid mt-3">
+      <div><b>Livraison</b><br><%= order.first_name %> <%= order.last_name %><br><%= order.address %><br><%= order.city %></div>
+      <div><b>Paiement</b><br><%= payments[order.payment_method] %></div>
+    </div>
+  </div>
+  <div class="center mt-4" style="margin-bottom:70px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+    <a href="/suivi" class="btn btn-dark">Suivre ma commande</a>
+    <a href="/produits" class="btn btn-outline">Continuer mes achats</a>
+  </div>
+</div>
+<%- include('../partials/bottom') %>

@@ -1,0 +1,34 @@
+<%- include('../partials/top', { title: 'Choisir mon huile' }) %>
+<% const tel = settings.phone.replace(/\s/g, ''); %>
+
+<section class="page-head page-head-visual">
+  <div class="container">
+    <nav class="crumbs" aria-label="Fil d'Ariane"><a href="/">Accueil</a> › Choisir mon huile</nav>
+    <span class="eyebrow-pro">Outil de conseil</span>
+    <h1>Quelle huile pour mon véhicule ?</h1>
+    <p class="lead">Quelques questions, et nous vous indiquons la viscosité et la gamme MIDAN qui conviennent.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:48px">
+  <div class="container wiz-wrap">
+    <div class="wizard" id="wizard" data-wizard='<%- JSON.stringify(wizard).replace(/'/g, "&#39;") %>' data-cats='<%- JSON.stringify(cats).replace(/'/g, "&#39;") %>'>
+      <div class="wiz-progress" aria-hidden="true"><i id="wizBar"></i></div>
+      <div class="wiz-body" id="wizBody" aria-live="polite">
+        <noscript><p>Cet outil nécessite JavaScript. <a href="/produits">Voir tous les produits</a> ou appelez-nous au <%= settings.phone %>.</p></noscript>
+      </div>
+      <button type="button" class="wiz-back" id="wizBack" hidden><svg class="icon flip"><use href="#i-arrow"/></svg> Retour</button>
+    </div>
+
+    <aside class="wiz-side">
+      <h3>Une règle d'or</h3>
+      <p>Le <b>carnet d'entretien</b> de votre véhicule est la référence : il indique la viscosité et les normes exigées par le constructeur. Cet outil vous oriente, il ne le remplace pas.</p>
+      <h3>Besoin d'aide ?</h3>
+      <p>Donnez-nous la marque, le modèle et l'année : nous vous conseillons.</p>
+      <a class="btn btn-primary btn-block" href="tel:<%= tel %>"><svg class="icon"><use href="#i-phone"/></svg><%= settings.phone %></a>
+      <a class="btn btn-whatsapp btn-block mt-1" target="_blank" rel="noopener" href="https://wa.me/<%= settings.whatsapp %>?text=<%= encodeURIComponent('Bonjour, pouvez-vous m’aider à choisir mon huile ?') %>">WhatsApp</a>
+    </aside>
+  </div>
+</section>
+
+<%- include('../partials/bottom') %>

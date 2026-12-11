@@ -1,0 +1,41 @@
+<%- include('../partials/top') %>
+<% const err = k => errors[k] ? `<span class="err">${errors[k]}</span>` : ''; %>
+<section class="page-head"><div class="container"><div class="crumbs"><a href="/">Accueil</a> › Espace Pro</div><h1>Espace professionnels</h1><p>Garages, flottes, exploitations agricoles, industriels, revendeurs : recevez une offre personnalisée sous 24h ouvrées.</p></div></section>
+<div class="container contact-grid">
+  <div>
+    <div class="contact-info">
+      <h3>Les avantages Pro</h3>
+      <ul class="check-list" style="color:#dfe8f1">
+        <li><svg class="icon"><use href="#i-check"/></svg>Tarifs dégressifs selon volumes</li>
+        <li><svg class="icon"><use href="#i-check"/></svg>Conditionnements adaptés à vos volumes</li>
+        <li><svg class="icon"><use href="#i-check"/></svg>Facture avec ICE, paiement par virement</li>
+        <li><svg class="icon"><use href="#i-check"/></svg>Préconisations et analyses par nos techniciens</li>
+        <li><svg class="icon"><use href="#i-check"/></svg>Livraison planifiée sur vos sites</li>
+        <li><svg class="icon"><use href="#i-check"/></svg>Devenir revendeur <%= settings.brand %> dans votre ville</li>
+      </ul>
+      <div class="contact-line" style="border:0"><svg class="icon"><use href="#i-phone"/></svg><div><b>Service commercial</b><a href="tel:<%= settings.phone.replace(/\s/g,'') %>"><%= settings.phone %></a></div></div>
+    </div>
+  </div>
+  <div class="card">
+    <% if (sent) { %>
+      <div class="success-hero" style="padding:30px 0"><div class="success-icon"><svg class="icon"><use href="#i-check"/></svg></div><h2>Demande reçue !</h2><p class="muted">Un commercial vous contacte sous 24h ouvrées avec une offre adaptée.</p><a href="/produits" class="btn btn-dark">Voir le catalogue</a></div>
+    <% } else { %>
+    <h2>Demande de devis</h2>
+    <form action="/devis" method="post" novalidate>
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="form-grid">
+        <div class="field <%= errors.name ? 'has-error' : '' %>"><label for="name">Nom & prénom <span class="req">*</span></label><input id="name" name="name" value="<%= form.name || '' %>"><%- err('name') %></div>
+        <div class="field <%= errors.company ? 'has-error' : '' %>"><label for="company">Société <span class="req">*</span></label><input id="company" name="company" value="<%= form.company || '' %>"><%- err('company') %></div>
+        <div class="field <%= errors.phone ? 'has-error' : '' %>"><label for="phone">Téléphone <span class="req">*</span></label><input id="phone" name="phone" type="tel" value="<%= form.phone || '' %>"><%- err('phone') %></div>
+        <div class="field <%= errors.email ? 'has-error' : '' %>"><label for="email">E-mail</label><input id="email" name="email" type="email" value="<%= form.email || '' %>"><%- err('email') %></div>
+        <div class="field"><label for="sector">Secteur d'activité</label><select id="sector" name="sector"><% sectors.forEach(s => { %><option <%= form.sector === s ? 'selected' : '' %>><%= s %></option><% }) %></select></div>
+        <div class="field"><label for="city">Ville</label><select id="city" name="city"><% cities.forEach(c => { %><option <%= form.city === c ? 'selected' : '' %>><%= c %></option><% }) %></select></div>
+        <div class="field full <%= errors.body ? 'has-error' : '' %>"><label for="body">Votre besoin <span class="req">*</span></label><textarea id="body" name="body" placeholder="Produits, quantités, fréquence de livraison, parc de véhicules…"><%= form.body || '' %></textarea><%- err('body') %></div>
+      </div>
+      <button class="btn btn-primary btn-lg mt-2" type="submit">Envoyer ma demande</button>
+    </form>
+    <% } %>
+  </div>
+</div>
+<%- include('../partials/bottom') %>

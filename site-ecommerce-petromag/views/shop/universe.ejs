@@ -1,0 +1,84 @@
+<%- include('../partials/top', { title: u.title, jsonLd }) %>
+<% const tel = settings.phone.replace(/\s/g, ''); %>
+
+<!-- ============ EN-TÊTE DE GAMME ============ -->
+<section class="uni-hero <%= image.photo ? 'has-photo' : '' %>" style="--c: <%= category.color %>">
+  <img class="uni-hero-bg" src="<%= image.src %>" alt="" width="<%= image.photo ? 1600 : 1200 %>" height="<%= image.photo ? 1067 : 800 %>" fetchpriority="high">
+  <div class="container uni-hero-inner">
+    <nav class="crumbs" aria-label="Fil d'Ariane"><a href="/">Accueil</a> › <a href="/produits">Produits</a> › <%= category.name %></nav>
+    <span class="eyebrow-pro"><svg class="icon"><use href="#i-<%= category.icon %>"/></svg><%= u.kicker %></span>
+    <h1><%= u.title %></h1>
+    <p class="lead"><%= u.lead %></p>
+    <div class="hero-cta">
+      <a href="#produits" class="btn btn-primary btn-lg">Voir les <%= products.length %> produit<%= products.length > 1 ? 's' : '' %></a>
+      <a href="/choisir-mon-huile" class="btn btn-ghost-light btn-lg">Choisir mon huile</a>
+    </div>
+  </div>
+</section>
+
+<section class="uni-facts">
+  <div class="container">
+    <div class="uni-facts-in">
+      <% u.facts.forEach(f => { %><div><b><%= f[0] %></b><span><%= f[1] %></span></div><% }) %>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMMENT CHOISIR ============ -->
+<section class="section">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <div><span class="kicker">Le bon choix en 4 étapes</span><h2>Comment choisir : <%= category.name.toLowerCase() %></h2></div>
+      <a href="/conseils" class="link-arrow">Tous nos conseils <svg class="icon"><use href="#i-arrow"/></svg></a>
+    </div>
+    <ol class="uni-steps">
+      <% u.steps.forEach((s, i) => { %>
+      <li data-reveal style="--d: <%= i * 0.06 %>s"><span class="num"><%= i + 1 %></span><h3><%= s[0] %></h3><p><%= s[1] %></p></li>
+      <% }) %>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ PRODUITS ============ -->
+<section class="section section-soft" id="produits">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <div><span class="kicker">Nos produits</span><h2>La gamme <%= category.name %></h2></div>
+      <a href="/produits?categorie=<%= category.slug %>" class="btn btn-outline">Affiner avec les filtres <svg class="icon"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="product-grid">
+      <% products.forEach(p => { %><%- include('../partials/product-card', { p }) %><% }) %>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section">
+  <div class="container uni-faq-wrap">
+    <div data-reveal>
+      <span class="kicker">Questions fréquentes</span>
+      <h2>Vos questions sur <%= category.name.toLowerCase() %></h2>
+      <p class="muted">Une question précise sur votre véhicule ? Notre équipe vous répond au <a href="tel:<%= tel %>"><%= settings.phone %></a> ou sur WhatsApp.</p>
+      <a class="btn btn-whatsapp mt-2" target="_blank" rel="noopener" href="https://wa.me/<%= settings.whatsapp %>?text=<%= encodeURIComponent('Bonjour, j’ai une question sur : ' + category.name) %>">Écrire sur WhatsApp</a>
+    </div>
+    <div class="faq-list" data-reveal>
+      <% u.faq.forEach((f, i) => { %>
+      <details <%= i === 0 ? 'open' : '' %>><summary><%= f[0] %></summary><p><%= f[1] %></p></details>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AUTRES GAMMES ============ -->
+<section class="section section-soft">
+  <div class="container">
+    <div class="section-head" data-reveal><div><span class="kicker">Découvrir aussi</span><h2>Les autres gammes MIDAN</h2></div></div>
+    <div class="uni-more">
+      <% others.forEach(o => { %>
+      <a href="/categorie/<%= o.slug %>" style="--c: <%= o.color %>"><span class="ci"><svg class="icon"><use href="#i-<%= o.icon %>"/></svg></span><b><%= o.name %></b><svg class="icon go"><use href="#i-arrow"/></svg></a>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/bottom') %>

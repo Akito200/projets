@@ -1,0 +1,126 @@
+<% const gradeLabel = { 'Antigel': 'Couleur', 'Graisse': 'Type', 'AdBlue': 'Norme' }[product.base_type] || 'Viscosité / grade'; %>
+<% const first = variants.find(v => v.stock > 0) || variants[0] || { id: 0, price: 0, sku: '-', label: '' }; %>
+<% const pct = v => v.compare_price && v.compare_price > v.price ? Math.round((1 - v.price / v.compare_price) * 100) : ''; %>
+<%- include('../partials/top', { jsonLd: { '@context': 'https://schema.org', '@type': 'Product', name: product.name, description: product.short_desc, brand: { '@type': 'Brand', name: 'MIDAN' }, category: product.cat_name, image: baseUrl + (product.image || '/img/p/' + product.slug + '.svg'), offers: variants.map(v => ({ '@type': 'Offer', sku: v.sku, price: v.price, priceCurrency: 'MAD', availability: v.stock > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock', name: v.label })) } }) %>
+<div class="container">
+  <div class="crumbs light" style="margin-top:28px"><a href="/">Accueil</a> › <a href="/categorie/<%= product.cat_slug %>"><%= product.cat_name %></a> › <%= product.name %></div>
+  <div class="pdp">
+    <div class="pdp-gallery <%= (product.image || variants.length < 2) ? 'no-thumbs' : '' %>">
+      <% if (!product.image && variants.length > 1) { %>
+      <div class="pdp-thumbs">
+        <% variants.forEach(v => { const src = '/img/p/' + product.slug + '.svg?v=' + encodeURIComponent(v.label); %>
+          <button type="button" class="<%= v.id === first.id ? 'active' : '' %>" data-variant="<%= v.id %>" data-src="<%= src %>" aria-label="Format <%= v.label %>"><img src="<%= src %>" alt="" loading="lazy"></button>
+        <% }) %>
+      </div>
+      <% } %>
+      <div class="pdp-main-img">
+        <div class="badges">
+          <% if (product.featured) { %><span class="badge badge-gold">Best-seller</span><% } %>
+          <% if (product.base_type) { %><span class="badge badge-soft"><%= product.base_type %></span><% } %>
+        </div>
+        <img id="pdpImg" fetchpriority="high" src="<%= product.image || '/img/p/' + product.slug + '.svg?v=' + encodeURIComponent(first.label) %>" data-generated="<%= product.image ? '' : '/img/p/' + product.slug + '.svg?v=' %>" alt="<%= product.name %>" width="700" height="700">
+      </div>
+    </div>
+
+    <div class="pdp-info">
+      <div class="pdp-meta">
+        <span class="badge" style="background:<%= product.cat_color %>"><%= product.cat_name %></span>
+        <% if (product.grade) { %><span class="badge badge-soft"><%= product.grade %></span><% } %>
+      </div>
+      <h1><%= product.name %></h1>
+      <p class="pdp-lead"><%= product.short_desc %></p>
+      <dl class="key-specs">
+        <% if (product.grade) { %><div><dt><%= gradeLabel %></dt><dd><%= product.grade %></dd></div><% } %>
+        <% if (product.base_type) { %><div><dt>Type de produit</dt><dd><%= product.base_type %></dd></div><% } %>
+        <% if (specs.length) { %><div class="wide"><dt>Normes principales</dt><dd><ul class="chips"><% specs.slice(0, 5).forEach(sp => { %><li><%= sp %></li><% }) %></ul></dd></div><% } %>
+      </dl>
+
+      <form action="/panier/ajouter" method="post" id="addToCart" data-ajax-cart>
+        <input type="hidden" name="_csrf" value="<%= csrf %>">
+        <div class="pdp-price">
+          <span id="pdpPrice"><%= h.money(first.price) %></span>
+          <span class="price-old" id="pdpOld" <%= first.compare_price ? '' : 'hidden' %>><%= first.compare_price ? h.money(first.compare_price) : '' %></span>
+          <span class="save" id="pdpSave" <%= pct(first) ? '' : 'hidden' %>><%= pct(first) ? '−' + pct(first) + '%' : '' %></span>
+        </div>
+        <div class="ttc">Prix TTC · <span id="pdpSku">Réf. <%= first.sku %></span></div>
+
+        <div class="opt-label">Conditionnement <span id="pdpSize"><%= first.label %></span></div>
+        <div class="variant-picker" role="radiogroup" aria-label="Conditionnement">
+          <% variants.forEach(v => { %>
+            <label>
+              <input type="radio" name="variant_id" value="<%= v.id %>" <%= v.id === first.id ? 'checked' : '' %> <%= v.stock <= 0 ? 'disabled' : '' %>
+                data-price="<%= h.money(v.price) %>" data-old="<%= v.compare_price ? h.money(v.compare_price) : '' %>" data-save="<%= pct(v) %>" data-stock="<%= v.stock %>" data-sku="<%= v.sku %>" data-label="<%= v.label %>">
+              <span><%= v.label %><small><%= h.money(v.price) %></small></span>
+            </label>
+          <% }) %>
+        </div>
+        <div class="stock" id="pdpStock"></div>
+        <div class="buy-row">
+          <div class="qty">
+            <button type="button" data-qty="-1" aria-label="Diminuer">−</button>
+            <input type="number" name="qty" value="1" min="1" max="999" aria-label="Quantité">
+            <button type="button" data-qty="1" aria-label="Augmenter">+</button>
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg" style="flex:1" id="addBtn"><svg class="icon"><use href="#i-cart"/></svg> Ajouter au panier</button>
+        </div>
+        <div class="buy-row mt-2">
+          <a class="btn btn-whatsapp" style="flex:1" target="_blank" rel="noopener" href="https://wa.me/<%= settings.whatsapp %>?text=<%= encodeURIComponent('Bonjour, je souhaite commander ' + product.name + ' (' + baseUrl + '/produit/' + product.slug + ')') %>">Commander sur WhatsApp</a>
+          <a class="btn btn-outline" style="flex:1" href="/devis?produit=<%= encodeURIComponent(product.name) %>">Devis grande quantité</a>
+        </div>
+      </form>
+
+      <div class="doc-links">
+        <% if (pdfUrl) { %>
+          <a href="<%= pdfUrl %>" target="_blank" rel="noopener"><svg class="icon"><use href="#i-file"/></svg>Fiche technique officielle (PDF)</a>
+        <% } else { %>
+          <a href="/produit/<%= product.slug %>/fiche" target="_blank" rel="noopener"><svg class="icon"><use href="#i-file"/></svg>Fiche technique (PDF)</a>
+        <% } %>
+        <label class="cmp"><input type="checkbox" data-compare="<%= product.id %>" data-name="<%= product.name %>"><span>Ajouter au comparateur</span></label>
+      </div>
+      <div class="pdp-perks">
+        <div><svg class="icon"><use href="#i-ship"/></svg>Livraison 24–72h partout au Maroc</div>
+        <div><svg class="icon"><use href="#i-cash"/></svg>Paiement à la livraison</div>
+        <div><svg class="icon"><use href="#i-shield"/></svg>Produit 100% authentique <%= settings.brand %></div>
+        <div><svg class="icon"><use href="#i-headset"/></svg>Conseil : <%= settings.phone %></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tabs" data-tabs data-reveal>
+    <div class="tab-nav" role="tablist">
+      <button class="active" data-tab="desc" role="tab">Description</button>
+      <button data-tab="specs" role="tab">Normes & homologations</button>
+      <button data-tab="usage" role="tab">Utilisation</button>
+      <button data-tab="sizes" role="tab">Formats & prix</button>
+    </div>
+    <div class="tab-panel active" id="tab-desc">
+      <div class="split" style="gap:40px;align-items:start">
+        <div><h3>Présentation</h3><p><%= product.description %></p></div>
+        <% if (features.length) { %><div><h3>Les avantages</h3><ul class="check-list" style="margin-top:12px"><% features.forEach(f => { %><li><svg class="icon"><use href="#i-check"/></svg><%= f %></li><% }) %></ul></div><% } %>
+      </div>
+    </div>
+    <div class="tab-panel" id="tab-specs">
+      <% if (specs.length) { %><ul class="spec-list"><% specs.forEach(s => { %><li><%= s %></li><% }) %></ul><% } else { %><p class="muted">Fiche technique disponible sur demande.</p><% } %>
+      <p class="muted mt-3" style="font-size:.88rem">Fiche technique (FT) et fiche de données de sécurité (FDS) disponibles sur simple demande à <a href="mailto:<%= settings.email %>"><%= settings.email %></a>.</p>
+    </div>
+    <div class="tab-panel" id="tab-usage"><p><%= product.usage %></p><p class="muted">Respectez toujours les préconisations du constructeur figurant dans le carnet d'entretien de votre véhicule ou équipement.</p></div>
+    <div class="tab-panel" id="tab-sizes">
+      <div class="table-wrap"><table class="data"><thead><tr><th>Format</th><th>Référence</th><th>Prix TTC</th><th>Disponibilité</th></tr></thead><tbody>
+        <% variants.forEach(v => { %><tr><td><b><%= v.label %></b></td><td><%= v.sku %></td><td><%= h.money(v.price) %></td><td><%- v.stock > 10 ? '<span class="badge badge-green">En stock</span>' : v.stock > 0 ? '<span class="badge badge-gold">Stock limité</span>' : '<span class="badge badge-red">Rupture</span>' %></td></tr><% }) %>
+      </tbody></table></div>
+    </div>
+  </div>
+
+  <% if (related.length) { %>
+  <section class="section" style="padding-top:80px;padding-bottom:100px">
+    <div class="section-head" data-reveal><div><span class="kicker">Gamme <%= product.cat_name %></span><h2>Vous aimerez aussi</h2></div><a href="/categorie/<%= product.cat_slug %>" class="btn btn-outline">Voir toute la gamme <svg class="icon"><use href="#i-arrow"/></svg></a></div>
+    <div class="product-grid"><% related.forEach(p => { %><%- include('../partials/product-card', { p }) %><% }) %></div>
+  </section>
+  <% } else { %><div style="height:80px"></div><% } %>
+</div>
+
+<div class="sticky-buy" id="stickyBuy" aria-hidden="true">
+  <div><div class="muted" style="font-size:.75rem;line-height:1.2"><%= product.name %></div><div class="price" id="stickyPrice"><%= h.money(first.price) %></div></div>
+  <button type="button" class="btn btn-primary" id="stickyAdd"><svg class="icon"><use href="#i-cart"/></svg> Ajouter</button>
+</div>
+<%- include('../partials/bottom') %>

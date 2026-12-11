@@ -1,0 +1,15 @@
+<%- include('../partials/top') %>
+<section class="page-head"><div class="container"><div class="crumbs"><a href="/">Accueil</a> › Catalogues</div><h1>Catalogues</h1><p>Téléchargez nos catalogues produits au format PDF.</p></div></section>
+<div class="container section-sm">
+  <div class="catalogue-list">
+    <% items.forEach((it, i) => { %>
+    <div class="catalogue <%= i === 0 ? 'main' : '' %>">
+      <span class="catalogue-ic"><svg class="icon"><use href="#i-file"/></svg></span>
+      <div><b><%= it.title %></b><span><%= it.desc %></span></div>
+      <% if (it.url) { %><a class="btn <%= i === 0 ? 'btn-primary' : 'btn-outline' %> btn-sm" href="<%= it.url %>" target="_blank" rel="noopener">Télécharger</a>
+      <% } else { %><a class="btn btn-outline btn-sm" href="mailto:<%= settings.email %>?subject=<%= encodeURIComponent('Demande de catalogue : ' + it.title) %>">Sur demande</a><% } %>
+    </div>
+    <% }) %>
+  </div>
+</div>
+<%- include('../partials/bottom') %>

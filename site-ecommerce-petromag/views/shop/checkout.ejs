@@ -1,0 +1,60 @@
+<%- include('../partials/top') %>
+<% const err = k => errors[k] ? `<span class="err">${errors[k]}</span>` : ''; const v = k => form[k] || ''; %>
+<section class="page-head"><div class="container"><div class="crumbs"><a href="/">Accueil</a> › <a href="/panier">Panier</a> › Commande</div><h1>Finaliser ma commande</h1></div></section>
+<div class="container">
+  <% if (Object.keys(errors).length) { %><div class="flash flash-error mt-3"><svg class="icon"><use href="#i-close"/></svg>Merci de corriger les champs indiqués ci-dessous.<%= errors.stock ? ' ' + errors.stock : '' %></div><% } %>
+  <form action="/commande" method="post" class="cart-layout" novalidate>
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <div>
+      <div class="card">
+        <h3><span class="step-num">1</span>Vos coordonnées</h3>
+        <div class="seg mt-1 mb-2" style="margin-bottom:18px">
+          <label><input type="radio" name="customer_type" value="particulier" <%= v('customer_type') !== 'professionnel' ? 'checked' : '' %>>Particulier</label>
+          <label><input type="radio" name="customer_type" value="professionnel" <%= v('customer_type') === 'professionnel' ? 'checked' : '' %>>Professionnel</label>
+        </div>
+        <div class="form-grid">
+          <div class="field pro-only <%= errors.company ? 'has-error' : '' %>"><label for="company">Raison sociale <span class="req">*</span></label><input id="company" name="company" value="<%= v('company') %>" autocomplete="organization"><%- err('company') %></div>
+          <div class="field pro-only"><label for="ice">ICE</label><input id="ice" name="ice" value="<%= v('ice') %>" inputmode="numeric" maxlength="15"><span class="hint">Identifiant commun de l'entreprise (15 chiffres)</span></div>
+          <div class="field <%= errors.first_name ? 'has-error' : '' %>"><label for="first_name">Prénom <span class="req">*</span></label><input id="first_name" name="first_name" value="<%= v('first_name') %>" required autocomplete="given-name"><%- err('first_name') %></div>
+          <div class="field <%= errors.last_name ? 'has-error' : '' %>"><label for="last_name">Nom <span class="req">*</span></label><input id="last_name" name="last_name" value="<%= v('last_name') %>" required autocomplete="family-name"><%- err('last_name') %></div>
+          <div class="field <%= errors.phone ? 'has-error' : '' %>"><label for="phone">Téléphone <span class="req">*</span></label><input id="phone" name="phone" type="tel" value="<%= v('phone') %>" required placeholder="06 12 34 56 78" autocomplete="tel"><%- err('phone') %><span class="hint">Nous vous appelons pour confirmer la commande.</span></div>
+          <div class="field <%= errors.email ? 'has-error' : '' %>"><label for="email">E-mail</label><input id="email" name="email" type="email" value="<%= v('email') %>" autocomplete="email"><%- err('email') %><span class="hint">Pour recevoir la confirmation (facultatif).</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3><span class="step-num">2</span>Adresse de livraison</h3>
+        <div class="form-grid">
+          <div class="field <%= errors.city ? 'has-error' : '' %>"><label for="city">Ville <span class="req">*</span></label>
+            <select id="city" name="city" required data-shipping>
+              <option value="">— Choisir une ville —</option>
+              <% cities.forEach(c => { %><option <%= v('city') === c ? 'selected' : '' %>><%= c %></option><% }) %>
+            </select><%- err('city') %></div>
+          <div class="field full <%= errors.address ? 'has-error' : '' %>"><label for="address">Adresse complète <span class="req">*</span></label><input id="address" name="address" value="<%= v('address') %>" required placeholder="N°, rue, quartier, repère…" autocomplete="street-address"><%- err('address') %></div>
+          <div class="field full"><label for="notes">Instructions de livraison</label><textarea id="notes" name="notes" style="min-height:80px" placeholder="Horaires de disponibilité, étage, contact sur place…"><%= v('notes') %></textarea></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3><span class="step-num">3</span>Mode de paiement</h3>
+        <div class="radio-cards">
+          <label class="radio-card"><input type="radio" name="payment_method" value="cod" <%= v('payment_method') !== 'virement' ? 'checked' : '' %>><div><b>Paiement à la livraison</b><span>Réglez en espèces au livreur à la réception de votre commande.</span></div></label>
+          <label class="radio-card"><input type="radio" name="payment_method" value="virement" <%= v('payment_method') === 'virement' ? 'checked' : '' %>><div><b>Virement bancaire</b><span>Idéal pour les professionnels. Nos coordonnées bancaires vous sont communiquées après la commande.</span></div></label>
+        </div>
+        <%- err('payment_method') %>
+      </div>
+    </div>
+    <aside class="summary">
+      <h3>Votre commande</h3>
+      <% cart.items.forEach(it => { %>
+        <div class="sum-row" style="gap:10px;font-size:.9rem"><span><%= it.qty %> × <%= it.name %> <span class="muted">(<%= it.label %>)</span></span><b style="white-space:nowrap"><%= h.money(it.total) %></b></div>
+      <% }) %>
+      <div class="sum-row" style="border-top:1px solid var(--line);margin-top:8px;padding-top:14px"><span>Sous-total</span><b><%= h.money(cart.subtotal) %></b></div>
+      <div class="sum-row"><span>Livraison</span><b id="shipAmount"><%= cart.shipping ? h.money(cart.shipping) : 'Offerte' %></b></div>
+      <div class="sum-row sum-total"><span>Total TTC</span><span id="totalAmount"><%= h.money(cart.total) %></span></div>
+      <label class="checkbox mt-2 <%= errors.cgv ? 'has-error' : '' %>"><input type="checkbox" name="cgv" value="1" required><span>J'accepte les <a href="/cgv" target="_blank">conditions générales de vente</a> <span style="color:var(--danger)">*</span></span></label>
+      <%- err('cgv') %>
+      <button type="submit" class="btn btn-primary btn-lg btn-block mt-2">Confirmer la commande</button>
+      <p class="muted center mt-2" style="font-size:.82rem">Vous ne payez rien maintenant. Un conseiller vous contacte pour confirmer.</p>
+    </aside>
+  </form>
+</div>
+<%- include('../partials/bottom') %>

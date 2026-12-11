@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title><%= title %></title>
+<link rel="icon" href="/static/img/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css?v=6"><link rel="stylesheet" href="/static/css/pro.css?v=6">
+</head>
+<body class="ds-body">
+<%- include('../partials/icons') %>
+<div class="ds-actions no-print"><a href="/produit/<%= product.slug %>" class="btn btn-outline btn-sm">← Retour au produit</a><button class="btn btn-primary btn-sm" data-print>Imprimer / Enregistrer en PDF</button></div>
+<div class="ds">
+  <header class="ds-head">
+    <div class="logo dark"><%- include('../partials/logo') %><span class="logo-text"><b>PETROMAG</b><small>Lubrifiants <%= settings.brand %></small></span></div>
+    <div style="text-align:right"><span class="muted" style="font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600">Fiche technique</span><h1><%= product.name %></h1></div>
+  </header>
+  <section class="ds-hero">
+    <img src="<%= product.image || '/img/p/' + product.slug + '.svg' %>" alt="" width="200" height="200">
+    <div>
+      <p class="lead"><%= product.short_desc %></p>
+      <dl class="ds-id">
+        <dt>Gamme</dt><dd><%= product.cat_name %></dd>
+        <dt>Viscosité / grade</dt><dd><%= product.grade || '—' %></dd>
+        <dt>Type de produit</dt><dd><%= product.base_type || '—' %></dd>
+      </dl>
+    </div>
+  </section>
+  <h2>Description</h2><p><%= product.description %></p>
+  <% if (features.length) { %><h2>Avantages</h2><ul><% features.forEach(f => { %><li><%= f %></li><% }) %></ul><% } %>
+  <h2>Applications</h2><p><%= product.usage %></p>
+  <h2>Normes & homologations</h2>
+  <% if (specs.length) { %><table class="data"><tbody><% specs.forEach(sp => { %><tr><td><%= sp %></td></tr><% }) %></tbody></table><% } else { %><p class="muted">Nous consulter.</p><% } %>
+  <h2>Conditionnements</h2>
+  <table class="data"><thead><tr><th>Format</th><th>Référence</th></tr></thead><tbody><% variants.forEach(v => { %><tr><td><%= v.label %></td><td><%= v.sku %></td></tr><% }) %></tbody></table>
+  <p class="ds-note">Les informations de cette fiche sont données à titre indicatif et correspondent à l'état de nos connaissances. Respectez les préconisations du constructeur de votre véhicule ou équipement. La fiche de données de sécurité (FDS) est disponible sur demande à <%= settings.email %>.</p>
+  <footer class="ds-foot"><%= settings.shop_name %> · <%= settings.address %> · <%= settings.phone %> · <%= settings.email %></footer>
+</div>
+<script src="/static/js/admin.js" defer></script>
+</body></html>

@@ -1,0 +1,31 @@
+<%- include('../partials/top') %>
+<section class="page-head"><div class="container"><div class="crumbs"><a href="/">Accueil</a> › <a href="/produits">Produits</a> › Comparateur</div><h1>Comparer les produits</h1><p>Comparez jusqu'à 4 lubrifiants côte à côte : viscosité, technologie, normes et prix.</p></div></section>
+<div class="container section-sm">
+<% if (!items.length) { %>
+  <div class="empty"><h3>Aucun produit à comparer</h3><p class="muted">Cochez « Comparer » sur les fiches du catalogue pour les afficher ici.</p><a href="/produits" class="btn btn-dark">Parcourir le catalogue</a></div>
+<% } else { %>
+  <div class="table-wrap"><table class="compare">
+    <thead><tr><th></th>
+      <% items.forEach(p => { const rest = ids.filter(i => i !== p.id).join(','); %>
+      <th class="cmp-col">
+        <a class="cmp-rm" href="/comparer<%= rest ? '?ids=' + rest : '' %>" data-compare-remove="<%= p.id %>" aria-label="Retirer <%= p.name %>"><svg class="icon"><use href="#i-close"/></svg></a>
+        <img src="<%= p.image || '/img/p/' + p.slug + '.svg?v=' + encodeURIComponent(p.quick_label || '') %>" alt="" width="160" height="160">
+        <a href="/produit/<%= p.slug %>" class="cmp-name"><%= p.name %></a>
+      </th>
+      <% }) %>
+    </tr></thead>
+    <tbody>
+      <tr><th>Gamme</th><% items.forEach(p => { %><td><%= p.cat_name %></td><% }) %></tr>
+      <tr><th>Grade / viscosité</th><% items.forEach(p => { %><td><b><%= p.grade || '—' %></b></td><% }) %></tr>
+      <tr><th>Type de produit</th><% items.forEach(p => { %><td><%= p.base_type || '—' %></td><% }) %></tr>
+      <tr><th>Normes & homologations</th><% items.forEach(p => { %><td><% if (p.specList.length) { %><ul class="chips"><% p.specList.forEach(sp => { %><li><%= sp %></li><% }) %></ul><% } else { %>—<% } %></td><% }) %></tr>
+      <tr><th>Applications</th><% items.forEach(p => { %><td><%= p.usage || '—' %></td><% }) %></tr>
+      <tr><th>Avantages</th><% items.forEach(p => { %><td><% if (p.featList.length) { %><ul class="plain"><% p.featList.forEach(x => { %><li><%= x %></li><% }) %></ul><% } else { %>—<% } %></td><% }) %></tr>
+      <tr><th>Formats</th><% items.forEach(p => { %><td><%= p.formats %></td><% }) %></tr>
+      <tr><th>Prix à partir de</th><% items.forEach(p => { %><td class="price"><%= h.money(p.min_price) %></td><% }) %></tr>
+      <tr><th></th><% items.forEach(p => { %><td><a class="btn btn-primary btn-sm" href="/produit/<%= p.slug %>">Voir le produit</a></td><% }) %></tr>
+    </tbody>
+  </table></div>
+<% } %>
+</div>
+<%- include('../partials/bottom') %>

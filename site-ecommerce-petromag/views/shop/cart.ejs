@@ -1,0 +1,57 @@
+<%- include('../partials/top') %>
+<section class="page-head"><div class="container"><div class="crumbs"><a href="/">Accueil</a> › Panier</div><h1>Mon panier</h1></div></section>
+<div class="container">
+<% if (!cart.items.length) { %>
+  <div class="empty mt-4 mb-4" style="margin:50px 0 80px">
+    <svg class="icon" style="width:56px;height:56px;margin:0 auto 16px;color:var(--muted)"><use href="#i-cart"/></svg>
+    <h3>Votre panier est vide</h3>
+    <p class="muted">Parcourez notre catalogue pour trouver le lubrifiant adapté à votre moteur.</p>
+    <a href="/produits" class="btn btn-primary">Découvrir nos produits</a>
+  </div>
+<% } else { %>
+  <div class="cart-layout">
+    <div>
+      <form action="/panier/maj" method="post" id="cartForm">
+        <input type="hidden" name="_csrf" value="<%= csrf %>">
+        <% cart.items.forEach(it => { %>
+        <div class="cart-item">
+          <a href="/produit/<%= it.slug %>"><img src="<%= it.image || '/img/p/' + it.slug + '.svg?v=' + encodeURIComponent(it.label) %>" alt="<%= it.name %>"></a>
+          <div>
+            <h3><a href="/produit/<%= it.slug %>"><%= it.name %></a></h3>
+            <div class="muted" style="font-size:.86rem">Format : <b><%= it.label %></b> · Réf. <%= it.sku %></div>
+            <div class="muted" style="font-size:.86rem"><%= h.money(it.price) %> / unité</div>
+            <% if (it.stock < it.qty) { %><div style="color:var(--danger);font-size:.85rem">Stock disponible : <%= Math.max(0, it.stock) %></div><% } %>
+          </div>
+          <div class="qty">
+            <button type="button" data-qty="-1" aria-label="Diminuer">−</button>
+            <input type="number" name="qty_<%= it.variantId %>" value="<%= it.qty %>" min="0" max="999" aria-label="Quantité" data-autosubmit-delay>
+            <button type="button" data-qty="1" aria-label="Augmenter">+</button>
+          </div>
+          <div class="price" style="min-width:110px;text-align:right"><%= h.money(it.total) %></div>
+          <button class="link-btn" type="submit" formaction="/panier/supprimer/<%= it.variantId %>" aria-label="Retirer <%= it.name %>"><svg class="icon"><use href="#i-trash"/></svg></button>
+        </div>
+        <% }) %>
+        <div style="display:flex;justify-content:space-between;gap:10px;margin-top:20px;flex-wrap:wrap">
+          <a href="/produits" class="btn btn-outline">← Continuer mes achats</a>
+          <button type="submit" class="btn btn-dark">Mettre à jour le panier</button>
+        </div>
+      </form>
+    </div>
+    <aside class="summary">
+      <h3>Récapitulatif</h3>
+      <% if (cart.freeFrom > 0) { %>
+        <div class="free-ship">
+          <% if (cart.remainingForFree > 0) { %>Plus que <b><%= h.money(cart.remainingForFree) %></b> pour profiter de la <b>livraison offerte</b> !<% } else { %>🎉 <b>Livraison offerte</b> sur votre commande.<% } %>
+          <div class="progress"><i style="width:<%= Math.min(100, cart.subtotal / cart.freeFrom * 100) %>%"></i></div>
+        </div>
+      <% } %>
+      <div class="sum-row"><span>Sous-total (<%= cart.count %> article<%= cart.count > 1 ? 's' : '' %>)</span><b><%= h.money(cart.subtotal) %></b></div>
+      <div class="sum-row"><span>Livraison</span><span class="muted"><%= cart.shipping ? 'à partir de ' + h.money(cart.shipping) : 'Offerte' %></span></div>
+      <div class="sum-row sum-total"><span>Total estimé</span><span><%= h.money(cart.total) %></span></div>
+      <a href="/commande" class="btn btn-primary btn-lg btn-block mt-2">Passer la commande <svg class="icon"><use href="#i-arrow"/></svg></a>
+      <p class="muted center mt-2" style="font-size:.84rem"><svg class="icon" style="display:inline;vertical-align:-3px"><use href="#i-shield"/></svg> Paiement à la livraison ou par virement</p>
+    </aside>
+  </div>
+<% } %>
+</div>
+<%- include('../partials/bottom') %>

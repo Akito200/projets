@@ -1,0 +1,206 @@
+<%- include('../partials/top', { title: null, jsonLd: { '@context': 'https://schema.org', '@type': 'Organization', name: 'Petromag', brand: 'MIDAN', url: baseUrl, telephone: settings.phone, email: settings.email, address: { '@type': 'PostalAddress', addressLocality: 'Casablanca', addressCountry: 'MA' } } }) %>
+<% const tel = settings.phone.replace(/\s/g, ''); %>
+
+<!-- ============ HERO + MOTEUR DE RECHERCHE ============ -->
+<section class="hero-pro">
+  <div class="hero-media" aria-hidden="true">
+    <video class="hero-video" id="heroVideo" muted loop playsinline preload="metadata" poster="/static/video/hero-poster.jpg" data-src="/static/video/hero.mp4"></video>
+  </div>
+  <div class="container hero-pro-inner">
+    <div class="hero-pro-text">
+      <span class="eyebrow-pro">Lubrifiants <%= settings.brand %> · Casablanca, Maroc</span>
+      <h1>Le bon lubrifiant pour chaque moteur.</h1>
+      <p class="lead">MIDAN conçoit des lubrifiants haute performance qui protègent les moteurs et équipements de nos clients, particuliers comme professionnels, partout au Maroc. Commandez en ligne.</p>
+      <ul class="hero-points">
+        <li><svg class="icon"><use href="#i-check"/></svg>Normes API, ACEA et homologations constructeurs</li>
+        <li><svg class="icon"><use href="#i-check"/></svg>Paiement à la livraison ou par virement</li>
+        <li><svg class="icon"><use href="#i-check"/></svg>Tarifs et facturation dédiés aux professionnels</li>
+      </ul>
+      <div class="hero-cta">
+        <a href="/produits" class="btn btn-primary btn-lg">Voir tous les produits</a>
+        <a href="/devis" class="btn btn-ghost-light btn-lg">Espace professionnels</a>
+      </div>
+    </div>
+
+    <form class="finder-card" action="/produits" method="get" data-finder-form data-map='<%- JSON.stringify(finderMap).replace(/'/g, "&#39;") %>'>
+      <h2>Trouver mon huile</h2>
+      <p class="muted">Sélectionnez votre usage : nous affichons les produits adaptés.</p>
+      <div class="field"><label for="f-cat">Je cherche une huile pour</label>
+        <select id="f-cat" name="categorie">
+          <option value="">Tous les usages</option>
+          <% navCategories.forEach(c => { %><option value="<%= c.slug %>"><%= c.name %> — <%= c.tagline %></option><% }) %>
+        </select></div>
+      <div class="field"><label for="f-visco">Grade / viscosité <span class="hint-inline">(carnet d'entretien)</span></label>
+        <select id="f-visco" name="visco"><option value="">Toutes les viscosités</option></select></div>
+      <div class="field"><label for="f-base">Type de produit</label>
+        <select id="f-base" name="base"><option value="">Tous les types</option><% finderBases.forEach(b => { %><option><%= b %></option><% }) %></select></div>
+      <button class="btn btn-primary btn-block btn-lg" type="submit"><svg class="icon"><use href="#i-search"/></svg> Voir les produits</button>
+      <a class="finder-help" href="/conseils">Je ne connais pas ma viscosité →</a>
+    </form>
+  </div>
+</section>
+
+<section class="vehicle-row" aria-label="Choisir par véhicule">
+  <div class="container">
+    <div class="vehicle-row-inner">
+      <% [['automobile','Voiture'],['poids-lourds','Camion'],['moto','Moto'],['agricole','Tracteur & engin'],['nautisme','Bateau'],['boites-ponts','Boîte & pont']].forEach(([slug, label]) => { const c = navCategories.find(x => x.slug === slug); if (!c) return; %>
+      <a href="/categorie/<%= c.slug %>" style="--c: <%= c.color %>"><span class="vi"><svg class="icon"><use href="#i-<%= c.icon %>"/></svg></span><b><%= label %></b></a>
+      <% }) %>
+      <a href="/choisir-mon-huile" class="vehicle-help"><span class="vi"><svg class="icon"><use href="#i-search"/></svg></span><b>Aide au choix</b></a>
+    </div>
+  </div>
+</section>
+
+<section class="trust">
+  <div class="container">
+    <div class="trust-item"><div class="ic"><svg class="icon"><use href="#i-ship"/></svg></div><div><b>Livraison partout au Maroc</b><span>Offerte dès <%= settings.free_shipping_from %> DH d'achat</span></div></div>
+    <div class="trust-item"><div class="ic"><svg class="icon"><use href="#i-cash"/></svg></div><div><b>Paiement à la livraison</b><span>Vous payez à la réception</span></div></div>
+    <div class="trust-item"><div class="ic"><svg class="icon"><use href="#i-award"/></svg></div><div><b>Qualité certifiée</b><span>Normes API et ACEA</span></div></div>
+    <div class="trust-item"><div class="ic"><svg class="icon"><use href="#i-headset"/></svg></div><div><b>Conseil d'experts</b><span><%= settings.phone %></span></div></div>
+  </div>
+</section>
+
+<!-- ============ GAMMES ============ -->
+<section class="section">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <div><span class="kicker">Nos gammes</span><h2>Une solution pour chaque équipement</h2></div>
+      <a href="/produits" class="link-arrow">Tout le catalogue <svg class="icon"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="uni-grid">
+      <% navCategories.forEach((c, i) => { %>
+      <a class="uni-card" href="/categorie/<%= c.slug %>" style="--c: <%= c.color %>; --d: <%= (i % 3) * 0.06 %>s" data-reveal>
+        <img src="/static/img/universes/<%= c.slug %>.webp" alt="" loading="lazy" width="600" height="400">
+        <span class="uni-card-body">
+          <span class="range-ic"><svg class="icon"><use href="#i-<%= c.icon %>"/></svg></span>
+          <b><%= c.name %></b>
+          <span><%= c.tagline %></span>
+          <em><%= counts[c.id] || 0 %> produit<%= (counts[c.id] || 0) > 1 ? 's' : '' %> <svg class="icon"><use href="#i-arrow"/></svg></em>
+        </span>
+      </a>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GUIDE DE CHOIX ============ -->
+<section class="wiz-cta">
+  <div class="container wiz-cta-inner" data-reveal>
+    <div>
+      <span class="eyebrow-pro">Outil de conseil</span>
+      <h2>Quelle huile pour mon véhicule ?</h2>
+      <p>Répondez à 3 questions : nous vous indiquons la viscosité et les produits MIDAN qui conviennent.</p>
+    </div>
+    <a href="/choisir-mon-huile" class="btn btn-primary btn-lg">Lancer le guide <svg class="icon"><use href="#i-arrow"/></svg></a>
+  </div>
+</section>
+
+<!-- ============ BEST-SELLERS ============ -->
+<section class="section section-soft">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <div><span class="kicker">Sélection</span><h2>Les produits les plus demandés</h2></div>
+      <div class="carousel-nav" data-carousel-nav="best">
+        <button type="button" data-dir="-1" aria-label="Précédent"><svg class="icon flip"><use href="#i-arrow"/></svg></button>
+        <button type="button" data-dir="1" aria-label="Suivant"><svg class="icon"><use href="#i-arrow"/></svg></button>
+      </div>
+    </div>
+    <div class="carousel" data-reveal>
+      <div class="carousel-track" id="best"><% featured.forEach(p => { %><%- include('../partials/product-card', { p }) %><% }) %></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMPRENDRE ============ -->
+<section class="section">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <div><span class="kicker">Comprendre votre huile</span><h2>Lire une étiquette en 10 secondes</h2></div>
+      <a href="/conseils" class="link-arrow">Tous nos conseils <svg class="icon"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="learn-grid">
+      <div class="decoder" data-decoder data-reveal>
+        <h3>Décrypter une viscosité</h3>
+        <p class="muted">Choisissez un grade pour voir ce qu'il signifie.</p>
+        <div class="decoder-pick" role="group" aria-label="Grade de viscosité">
+          <% ['0W-20','5W-30','5W-40','10W-40','15W-40','20W-50'].forEach((g, i) => { %><button type="button" class="<%= i === 1 ? 'active' : '' %>" data-grade="<%= g %>"><%= g %></button><% }) %>
+        </div>
+        <div class="decoder-view" aria-live="polite">
+          <div class="dv-grade"><span id="dvCold">5</span><i>W</i><em>–</em><span id="dvHot">30</span></div>
+          <ul>
+            <li><b id="dvColdTxt">5W</b> <span id="dvColdMsg"></span></li>
+            <li><b id="dvHotTxt">30</b> <span id="dvHotMsg"></span></li>
+          </ul>
+        </div>
+        <p class="muted" style="font-size:.84rem;margin:14px 0 0">À titre indicatif : le carnet d'entretien du véhicule fait toujours foi.</p>
+      </div>
+      <div class="types" data-reveal style="--d:.08s">
+        <h3>Minérale, semi-synthétique, synthétique</h3>
+        <div class="type-row"><span class="tdot t1"></span><div><b>Minérale</b><p>Issue du raffinage du pétrole brut, enrichie d'additifs. Adaptée aux moteurs plus anciens ou peu sollicités ; vidanges plus fréquentes.</p></div></div>
+        <div class="type-row"><span class="tdot t2"></span><div><b>Semi-synthétique</b><p>Mélange de bases minérales et synthétiques : un compromis entre performance et coût pour les usages mixtes.</p></div></div>
+        <div class="type-row"><span class="tdot t3"></span><div><b>Synthétique</b><p>Élaborée à partir de molécules de synthèse : meilleure stabilité thermique et résistance à l'oxydation, pour les moteurs modernes ou exigeants.</p></div></div>
+        <p class="muted" style="font-size:.84rem;margin-top:10px">Vérifiez toujours les caractéristiques de chaque produit sur sa fiche technique.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ POURQUOI ============ -->
+<section class="section">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <div><span class="kicker">Pourquoi <%= settings.brand %></span><h2>Des lubrifiants pensés pour durer</h2></div>
+      <p>Fabriqués selon des formulations avancées et testés selon les normes internationales les plus strictes.</p>
+    </div>
+    <div class="why-pro">
+      <div data-reveal><span class="ic"><svg class="icon"><use href="#i-award"/></svg></span><h3>Qualité premium</h3><p>Des formulations avancées, contrôlées à chaque étape de production.</p></div>
+      <div data-reveal style="--d:.06s"><span class="ic"><svg class="icon"><use href="#i-shield"/></svg></span><h3>Protection optimale</h3><p>Des lubrifiants pensés pour prolonger la durée de vie de vos équipements.</p></div>
+      <div data-reveal style="--d:.12s"><span class="ic"><svg class="icon"><use href="#i-check"/></svg></span><h3>Fiabilité garantie</h3><p>Des produits testés et approuvés selon les normes internationales.</p></div>
+      <div data-reveal style="--d:.18s"><span class="ic"><svg class="icon"><use href="#i-headset"/></svg></span><h3>Proximité client</h3><p>Un accompagnement dédié pour particuliers et professionnels.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="container band-grid">
+    <div><b><span data-count="<%= totalProducts %>">0</span></b><span>références de lubrifiants</span></div>
+    <div><b><span data-count="<%= navCategories.length %>">0</span></b><span>gammes spécialisées</span></div>
+    <div><b>1 à 25 L</b><span>formats disponibles</span></div>
+    <div><b>API · ACEA</b><span>normes internationales</span></div>
+  </div>
+</section>
+
+<!-- ============ CONSEILS ============ -->
+<section class="section">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <div><span class="kicker">Conseils d'experts</span><h2>Bien choisir et bien entretenir</h2></div>
+      <a href="/conseils" class="link-arrow">Tous nos conseils <svg class="icon"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="guide-grid">
+      <a class="guide" href="/conseils#viscosite" data-reveal><span class="guide-ic"><svg class="icon"><use href="#i-thermo"/></svg></span><h3>Comment lire une viscosité SAE</h3><p>Le chiffre avant le « W » indique la fluidité à froid, le second la viscosité à chaud.</p><em>Lire le guide <svg class="icon"><use href="#i-arrow"/></svg></em></a>
+      <a class="guide" href="/conseils#normes" data-reveal style="--d:.06s"><span class="guide-ic"><svg class="icon"><use href="#i-award"/></svg></span><h3>Comprendre les normes API et ACEA</h3><p>Les niveaux de performance et de compatibilité moteur à vérifier avant de choisir.</p><em>Lire le guide <svg class="icon"><use href="#i-arrow"/></svg></em></a>
+      <a class="guide" href="/conseils#vidange" data-reveal style="--d:.12s"><span class="guide-ic"><svg class="icon"><use href="#i-wrench"/></svg></span><h3>Fréquence de vidange</h3><p>Type d'huile, usage, préconisations du constructeur : les bons repères.</p><em>Lire le guide <svg class="icon"><use href="#i-arrow"/></svg></em></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROFESSIONNELS ============ -->
+<section class="section section-soft">
+  <div class="container pro-banner" data-reveal>
+    <div>
+      <span class="kicker">Professionnels</span>
+      <h2>Garages, flottes, agriculteurs, industriels</h2>
+      <p>Tarifs dédiés selon vos volumes, facturation avec ICE, paiement par virement et accompagnement technique pour vos équipements.</p>
+      <div class="sectors">
+        <span><svg class="icon"><use href="#i-wrench"/></svg>Garages</span><span><svg class="icon"><use href="#i-truck"/></svg>Transporteurs</span><span><svg class="icon"><use href="#i-leaf"/></svg>Agriculture</span><span><svg class="icon"><use href="#i-building"/></svg>BTP</span><span><svg class="icon"><use href="#i-boat"/></svg>Pêche</span><span><svg class="icon"><use href="#i-factory"/></svg>Industrie</span>
+      </div>
+    </div>
+    <div class="pro-actions">
+      <a href="/devis" class="btn btn-dark btn-lg">Demander un devis <svg class="icon"><use href="#i-arrow"/></svg></a>
+      <a href="tel:<%= tel %>" class="btn btn-outline btn-lg"><svg class="icon"><use href="#i-phone"/></svg><%= settings.phone %></a>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/bottom') %>

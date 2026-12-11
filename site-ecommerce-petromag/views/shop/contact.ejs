@@ -1,0 +1,36 @@
+<%- include('../partials/top') %>
+<% const err = k => errors[k] ? `<span class="err">${errors[k]}</span>` : ''; %>
+<section class="page-head"><div class="container"><div class="crumbs"><a href="/">Accueil</a> › Contact</div><h1>Contactez-nous</h1><p>Une question sur un produit, une commande ou une préconisation ? Notre équipe vous répond rapidement.</p></div></section>
+<div class="container contact-grid">
+  <div>
+    <div class="contact-info">
+      <h3>Petromag — Lubrifiants <%= settings.brand %></h3>
+      <div class="contact-line"><svg class="icon"><use href="#i-pin"/></svg><div><b>Adresse</b><%= settings.address %></div></div>
+      <div class="contact-line"><svg class="icon"><use href="#i-phone"/></svg><div><b>Téléphone</b><a href="tel:<%= settings.phone.replace(/\s/g,'') %>"><%= settings.phone %></a></div></div>
+      <div class="contact-line"><svg class="icon"><use href="#i-mail"/></svg><div><b>E-mail</b><a href="mailto:<%= settings.email %>"><%= settings.email %></a></div></div>
+      <div class="contact-line" style="border:0"><svg class="icon"><use href="#i-clock"/></svg><div><b>Horaires</b><%= settings.hours %></div></div>
+      <a class="btn btn-whatsapp btn-block mt-2" href="https://wa.me/<%= settings.whatsapp %>" target="_blank" rel="noopener">Écrire sur WhatsApp</a>
+    </div>
+    <div class="map"><iframe title="Carte Petromag" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=<%= encodeURIComponent(settings.address) %>&z=12&output=embed"></iframe></div>
+  </div>
+  <div class="card">
+    <% if (sent) { %>
+      <div class="success-hero" style="padding:30px 0"><div class="success-icon"><svg class="icon"><use href="#i-check"/></svg></div><h2>Message envoyé !</h2><p class="muted">Merci, nous revenons vers vous dans les plus brefs délais.</p><a href="/" class="btn btn-dark">Retour à l'accueil</a></div>
+    <% } else { %>
+    <h2>Envoyez-nous un message</h2>
+    <form action="/contact" method="post" novalidate>
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="form-grid">
+        <div class="field <%= errors.name ? 'has-error' : '' %>"><label for="name">Nom complet <span class="req">*</span></label><input id="name" name="name" value="<%= form.name || '' %>" required><%- err('name') %></div>
+        <div class="field"><label for="phone">Téléphone</label><input id="phone" name="phone" type="tel" value="<%= form.phone || '' %>"></div>
+        <div class="field <%= errors.email ? 'has-error' : '' %>"><label for="email">E-mail</label><input id="email" name="email" type="email" value="<%= form.email || '' %>"><%- err('email') %></div>
+        <div class="field"><label for="subject">Objet</label><input id="subject" name="subject" value="<%= form.subject || '' %>"></div>
+        <div class="field full <%= errors.body ? 'has-error' : '' %>"><label for="body">Message <span class="req">*</span></label><textarea id="body" name="body" required><%= form.body || '' %></textarea><%- err('body') %></div>
+      </div>
+      <button class="btn btn-primary btn-lg mt-2" type="submit">Envoyer le message</button>
+    </form>
+    <% } %>
+  </div>
+</div>
+<%- include('../partials/bottom') %>
