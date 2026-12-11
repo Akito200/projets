@@ -1,0 +1,33 @@
+<%- include('../partials/top') %>
+<section class="page-head"><div class="container"><div class="crumbs"><a href="/">Accueil</a> › Qui sommes-nous</div><h1>Qui sommes-nous</h1><p>MIDAN conçoit des lubrifiants haute performance qui protègent les moteurs et équipements de nos clients, particuliers comme professionnels, partout au Maroc.</p></div></section>
+<div class="container section" style="padding-top:60px">
+  <div class="split">
+    <div class="prose">
+      <span class="kicker">Notre histoire</span>
+      <h2 style="margin-top:0">Des lubrifiants fiables et accessibles</h2>
+      <p>Née de l'ambition de proposer des lubrifiants fiables et accessibles, MIDAN accompagne aujourd'hui les professionnels de l'automobile, du transport, de l'agriculture, du nautisme et de l'industrie dans la protection de leurs moteurs et équipements.</p>
+      <p>Fabriqués selon des formulations avancées et testés selon les normes internationales les plus strictes, nos produits sont pensés pour offrir performance, longévité et tranquillité d'esprit à chaque utilisation.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:24px"><a href="/produits" class="btn btn-primary">Voir nos produits</a><a href="/contact" class="btn btn-outline">Nous contacter</a></div>
+    </div>
+    
+  </div>
+
+  <h2 style="margin:70px 0 24px">Nos engagements</h2>
+  <div class="why-pro">
+    <div><span class="ic"><svg class="icon"><use href="#i-award"/></svg></span><h3>Qualité premium</h3><p>Des formulations avancées, contrôlées à chaque étape de production.</p></div>
+    <div><span class="ic"><svg class="icon"><use href="#i-shield"/></svg></span><h3>Protection optimale</h3><p>Des lubrifiants pensés pour prolonger la durée de vie de vos équipements.</p></div>
+    <div><span class="ic"><svg class="icon"><use href="#i-check"/></svg></span><h3>Fiabilité garantie</h3><p>Des produits testés et approuvés selon les normes internationales.</p></div>
+    <div><span class="ic"><svg class="icon"><use href="#i-headset"/></svg></span><h3>Proximité client</h3><p>Un accompagnement dédié pour particuliers et professionnels.</p></div>
+  </div>
+
+  <h2 style="margin:70px 0 24px">Nos secteurs d'activité</h2>
+  <div class="range-grid">
+    <% navCategories.forEach(c => { %>
+    <a class="range-card" href="/categorie/<%= c.slug %>" style="--c:<%= c.color %>;grid-template-columns:1fr">
+      <span class="range-body"><span class="range-ic"><svg class="icon"><use href="#i-<%= c.icon %>"/></svg></span><b><%= c.name %></b><span><%= c.description %></span></span>
+    </a>
+    <% }) %>
+  </div>
+  <div class="cta-band" style="margin-top:70px"><div><h2>Une question ? Un projet ?</h2><p>Notre équipe est à votre écoute pour vous accompagner.</p></div><a class="btn btn-dark btn-lg" href="/contact">Contactez-nous</a></div>
+</div>
+<%- include('../partials/bottom') %>

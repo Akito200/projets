@@ -1,0 +1,13 @@
+<%- include('../partials/top') %>
+<section class="page-head"><div class="container"><div class="crumbs"><a href="/">Accueil</a> › <%= title %></div><h1><%= title %></h1></div></section>
+<div class="container section" style="padding-top:50px">
+<div class="prose">
+  <h2 style="margin-top:0">Données collectées</h2><p>Lors d'une commande, d'une demande de devis ou de contact, nous collectons : nom, prénom, téléphone, e-mail, adresse de livraison, et le cas échéant raison sociale et ICE.</p>
+  <h2>Finalités</h2><ul><li>Traitement et livraison des commandes</li><li>Réponse à vos demandes</li><li>Envoi de la newsletter (uniquement si vous y êtes inscrit)</li></ul>
+  <h2>Destinataires</h2><p>Vos données sont destinées exclusivement à <%= settings.shop_name %> et à ses prestataires de livraison. Elles ne sont jamais vendues.</p>
+  <h2>Durée de conservation</h2><p>Les données de commande sont conservées pendant la durée légale de conservation des documents comptables.</p>
+  <h2>Vos droits</h2><p>Conformément à la loi n° 09-08 relative à la protection des personnes physiques à l'égard du traitement des données à caractère personnel, vous disposez d'un droit d'accès, de rectification et d'opposition. Pour l'exercer, écrivez à <%= settings.email %>.</p>
+  <h2>Cookies</h2><p>Ce site utilise uniquement un cookie technique indispensable au fonctionnement du panier et de la session. Aucun cookie publicitaire n'est déposé.</p>
+</div>
+</div>
+<%- include('../partials/bottom') %>

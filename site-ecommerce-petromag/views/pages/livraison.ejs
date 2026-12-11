@@ -1,0 +1,16 @@
+<%- include('../partials/top') %>
+<section class="page-head"><div class="container"><div class="crumbs"><a href="/">Accueil</a> › <%= title %></div><h1><%= title %></h1></div></section>
+<div class="container section" style="padding-top:50px">
+<div class="prose">
+  <h2 style="margin-top:0">Délais de livraison</h2>
+  <ul><li><b>Casablanca :</b> 24 à 48h ouvrées</li><li><b>Grandes villes</b> (Rabat, Marrakech, Fès, Tanger, Agadir…) : 48 à 72h ouvrées</li><li><b>Autres localités :</b> 3 à 5 jours ouvrés</li></ul>
+  <p>Les commandes sont préparées après confirmation téléphonique. Les grosses quantités font l'objet d'une livraison planifiée.</p>
+  <h2>Frais de livraison</h2>
+  <ul><li>Casablanca : <b><%= settings.shipping_casa %> DH</b></li><li>Autres villes : <b><%= settings.shipping_other %> DH</b></li><li><b>Offerte</b> dès <%= settings.free_shipping_from %> DH d'achat</li></ul>
+  <h2>Réception</h2>
+  <p>Vérifiez l'état des colis en présence du livreur. En cas de produit endommagé ou de fuite, émettez une réserve et contactez-nous sous 48h au <%= settings.phone %>.</p>
+  <h2>Retours</h2>
+  <p>Les produits non ouverts, dans leur emballage d'origine, peuvent être retournés dans un délai de 7 jours après réception. Les frais de retour sont à la charge du client sauf erreur ou défaut de notre part. Le remboursement ou l'échange intervient après contrôle du produit.</p>
+</div>
+</div>
+<%- include('../partials/bottom') %>

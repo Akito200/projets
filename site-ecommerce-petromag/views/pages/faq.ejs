@@ -1,0 +1,20 @@
+<%- include('../partials/top') %>
+<section class="page-head"><div class="container"><div class="crumbs"><a href="/">Accueil</a> › <%= title %></div><h1><%= title %></h1><p>Tout ce que vous devez savoir sur nos produits, la commande et la livraison.</p></div></section>
+<div class="container section" style="padding-top:50px">
+<div class="faq prose" style="max-width:860px">
+  <h2 style="margin-top:0">Commande & paiement</h2>
+  <details open><summary>Comment passer commande ?</summary><div>Ajoutez vos produits au panier, cliquez sur « Passer la commande », renseignez vos coordonnées et votre adresse, puis confirmez. Un conseiller vous appelle pour valider la commande avant l'expédition.</div></details>
+  <details><summary>Quels sont les moyens de paiement ?</summary><div>Vous pouvez payer <b>en espèces à la livraison</b> ou par <b>virement bancaire</b> (recommandé pour les professionnels). Aucune carte bancaire n'est demandée sur le site.</div></details>
+  <details><summary>Puis-je obtenir une facture avec mon ICE ?</summary><div>Oui. Choisissez « Professionnel » lors de la commande et renseignez votre raison sociale et votre ICE : la facture sera établie au nom de votre société.</div></details>
+  <details><summary>Comment suivre ma commande ?</summary><div>Rendez-vous sur la page <a href="/suivi">Suivi de commande</a> et saisissez votre numéro de commande et votre téléphone.</div></details>
+  <h2>Livraison</h2>
+  <details><summary>Livrez-vous partout au Maroc ?</summary><div>Oui, nous livrons dans toutes les villes du Royaume. Comptez 24 à 48h pour Casablanca et 48 à 72h pour les autres villes.</div></details>
+  <details><summary>Combien coûte la livraison ?</summary><div><%= settings.shipping_casa %> DH à Casablanca, <%= settings.shipping_other %> DH pour les autres villes. La livraison est <b>offerte dès <%= settings.free_shipping_from %> DH</b> d'achat.</div></details>
+  <h2>Produits</h2>
+  <details><summary>Comment choisir la bonne huile moteur ?</summary><div>Référez-vous au carnet d'entretien de votre véhicule (grade de viscosité et norme). Consultez notre <a href="/conseils">guide</a> ou appelez-nous au <%= settings.phone %>.</div></details>
+  <details><summary>Que signifie « 5W30 » ?</summary><div>Le premier chiffre suivi du « W » (Winter) indique la fluidité à froid : plus il est bas, plus l'huile circule vite au démarrage. Le second indique la viscosité à chaud (100 °C).</div></details>
+  <details><summary>Les fiches techniques sont-elles disponibles ?</summary><div>Oui, les fiches techniques (FT) et fiches de données de sécurité (FDS) sont disponibles sur simple demande à <%= settings.email %>.</div></details>
+  <details><summary>Je suis garagiste / revendeur, avez-vous des tarifs professionnels ?</summary><div>Oui, rendez-vous sur notre <a href="/devis">Espace Pro</a> pour recevoir une offre personnalisée.</div></details>
+</div>
+</div>
+<%- include('../partials/bottom') %>

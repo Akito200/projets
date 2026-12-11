@@ -1,0 +1,13 @@
+<%- include('../partials/top') %>
+<section class="page-head"><div class="container"><div class="crumbs"><a href="/">Accueil</a> › <%= title %></div><h1><%= title %></h1></div></section>
+<div class="container section" style="padding-top:50px">
+<div class="prose">
+  <p class="muted"><i>Complétez les informations entre crochets avec les données officielles de la société.</i></p>
+  <h2 style="margin-top:0">Éditeur du site</h2>
+  <p><b><%= settings.shop_name %></b><br>Forme juridique : [SARL]<br>Capital social : [à compléter] MAD<br>Siège social : <%= settings.address %><br>RC : [à compléter] · ICE : [à compléter] · IF : [à compléter]<br>Téléphone : <%= settings.phone %> · E-mail : <%= settings.email %></p>
+  <h2>Directeur de la publication</h2><p>[Nom du gérant]</p>
+  <h2>Hébergement</h2><p>[Nom de l'hébergeur, adresse]</p>
+  <h2>Propriété intellectuelle</h2><p>La marque <%= settings.brand %>, les logos, textes et visuels présents sur ce site sont la propriété exclusive de <%= settings.shop_name %>. Toute reproduction sans autorisation est interdite.</p>
+</div>
+</div>
+<%- include('../partials/bottom') %>
