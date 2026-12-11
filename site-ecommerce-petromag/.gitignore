@@ -1,0 +1,11 @@
+node_modules/
+data/
+.env
+*.log
+.DS_Store
+public/docs/
+public/uploads/
+public/video/
+public/img/brand/
+public/img/products/
+public/img/universes/
