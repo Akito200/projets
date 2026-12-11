@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title><%= title %> · Admin Petromag</title>
+  <link rel="icon" href="/static/img/favicon.svg" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="stylesheet" href="/static/css/admin.css">
+</head>
+<body class="adm">
+<%- include('../partials/icons') %>
+<div class="adm-layout">
+  <aside class="adm-side">
+    <a href="/admin" class="logo"><%- include('../partials/logo') %><span class="logo-text"><b>PETROMAG</b><small>Administration</small></span></a>
+    <nav>
+      <a href="/admin" class="<%= path === '/' ? 'active' : '' %>"><svg class="icon"><use href="#i-award"/></svg>Tableau de bord</a>
+      <a href="/admin/commandes" class="<%= path.startsWith('/commandes') ? 'active' : '' %>"><svg class="icon"><use href="#i-cart"/></svg>Commandes<% if (newOrders) { %><span class="count"><%= newOrders %></span><% } %></a>
+      <a href="/admin/produits" class="<%= path.startsWith('/produits') ? 'active' : '' %>"><svg class="icon"><use href="#i-drop"/></svg>Produits</a>
+      <a href="/admin/stocks" class="<%= path.startsWith('/stocks') ? 'active' : '' %>"><svg class="icon"><use href="#i-grease"/></svg>Stocks & prix</a>
+      <a href="/admin/categories" class="<%= path.startsWith('/categories') ? 'active' : '' %>"><svg class="icon"><use href="#i-gear"/></svg>Catégories</a>
+      <a href="/admin/messages" class="<%= path.startsWith('/messages') ? 'active' : '' %>"><svg class="icon"><use href="#i-mail"/></svg>Messages & devis<% if (unread) { %><span class="count"><%= unread %></span><% } %></a>
+      <a href="/admin/parametres" class="<%= path.startsWith('/parametres') ? 'active' : '' %>"><svg class="icon"><use href="#i-shield"/></svg>Paramètres</a>
+      <div class="sep"></div>
+      <a href="/" target="_blank"><svg class="icon"><use href="#i-arrow"/></svg>Voir la boutique</a>
+    </nav>
+  </aside>
+  <div class="adm-main">
+    <div class="adm-top">
+      <div style="display:flex;gap:12px;align-items:center"><button class="adm-menu" id="admMenu" aria-label="Menu"><svg class="icon"><use href="#i-menu"/></svg></button><h1><%= title %></h1></div>
+      <div class="adm-user"><span class="muted"><%= admin.email %></span>
+        <form action="/admin/logout" method="post"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="btn btn-sm btn-outline">Déconnexion</button></form>
+      </div>
+    </div>
+    <% if (flash) { %><div class="flash flash-<%= flash.type %>"><%= flash.text %></div><% } %>

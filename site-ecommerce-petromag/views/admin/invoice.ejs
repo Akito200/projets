@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title><%= doc %> <%= order.number %></title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css"><link rel="stylesheet" href="/static/css/admin.css"></head>
+<body class="adm">
+<div class="center no-print" style="padding:16px"><button class="btn btn-primary" data-print>Imprimer / Enregistrer en PDF</button></div>
+<div class="invoice">
+  <header>
+    <div class="logo"><%- include('../partials/logo') %><span class="logo-text"><b>PETROMAG</b><small>Lubrifiants <%= settings.brand %></small></span></div>
+    <div style="text-align:right"><h1><%= doc %></h1><div>N° <b><%= order.number %></b></div><div>Date : <%= h.formatDate(order.created_at).split(' ')[0] %></div></div>
+  </header>
+  <div class="parties">
+    <div class="box"><b><%= settings.shop_name %></b><br><%= settings.address %><br>Tél : <%= settings.phone %><br><%= settings.email %></div>
+    <div class="box"><b><%= order.company || (order.first_name + ' ' + order.last_name) %></b><br><% if (order.company) { %><%= order.first_name %> <%= order.last_name %><br><% } %><% if (order.ice) { %>ICE : <%= order.ice %><br><% } %><%= order.address %><br><%= order.city %><br>Tél : <%= order.phone %></div>
+  </div>
+  <table class="data">
+    <thead><tr><th>Désignation</th><th>Réf.</th><th>Qté</th><% if (doc === 'Facture') { %><th>P.U. TTC</th><th style="text-align:right">Total TTC</th><% } %></tr></thead>
+    <tbody><% items.forEach(i => { %><tr><td><%= i.name %> — <%= i.variant_label %></td><td><%= i.sku %></td><td><%= i.quantity %></td><% if (doc === 'Facture') { %><td><%= h.money(i.unit_price) %></td><td style="text-align:right"><%= h.money(i.line_total) %></td><% } %></tr><% }) %></tbody>
+  </table>
+  <% if (doc === 'Facture') { const ht = order.total / 1.2; %>
+  <div class="totals">
+    <div><span>Sous-total</span><span><%= h.money(order.subtotal) %></span></div>
+    <div><span>Livraison</span><span><%= h.money(order.shipping) %></span></div>
+    <div><span>Total HT</span><span><%= h.money(ht) %></span></div>
+    <div><span>TVA 20 %</span><span><%= h.money(order.total - ht) %></span></div>
+    <div class="grand"><span>Total TTC</span><span><%= h.money(order.total) %></span></div>
+  </div>
+  <p class="mt-2">Mode de paiement : <%= payments[order.payment_method] %></p>
+  <% } else { %>
+  <div class="sign"><div>Signature & cachet expéditeur</div><div>Reçu en bon état — signature client</div></div>
+  <% } %>
+  <footer><%= settings.shop_name %> · <%= settings.address %> · <%= settings.phone %> · <%= settings.email %><br>RC : [à compléter] · ICE : [à compléter] · IF : [à compléter]</footer>
+</div>
+<script src="/static/js/admin.js" defer></script>
+</body></html>

@@ -1,0 +1,32 @@
+<%- include('_top') %>
+<div class="kpis">
+  <div class="kpi"><span>Aujourd'hui</span><b><%= h.money(stats.today.s) %></b><small><%= stats.today.n %> commande(s)</small></div>
+  <div class="kpi"><span>Ce mois-ci</span><b><%= h.money(stats.month.s) %></b><small><%= stats.month.n %> commande(s)</small></div>
+  <div class="kpi"><span>À traiter</span><b><%= stats.pending %></b><small><a href="/admin/commandes?statut=nouvelle">Voir les nouvelles</a></small></div>
+  <div class="kpi"><span>Total ventes</span><b><%= h.money(stats.all.s) %></b><small>Panier moyen : <%= h.money(stats.all.n ? stats.all.s / stats.all.n : 0) %></small></div>
+</div>
+<div class="adm-grid">
+  <div>
+    <div class="panel"><h2>Chiffre d'affaires — 14 derniers jours</h2><div class="chart" id="salesChart" data-points="<%= JSON.stringify(chart) %>"></div></div>
+    <div class="panel">
+      <h2>Dernières commandes <a href="/admin/commandes" class="btn btn-sm btn-outline">Tout voir</a></h2>
+      <% if (!recent.length) { %><p class="muted">Aucune commande pour le moment. Elles apparaîtront ici dès qu'un client commandera.</p><% } else { %>
+      <div class="table-wrap"><table class="data"><thead><tr><th>N°</th><th>Client</th><th>Ville</th><th>Total</th><th>Statut</th></tr></thead><tbody>
+        <% recent.forEach(o => { %><tr><td><a href="/admin/commandes/<%= o.id %>"><b><%= o.number %></b></a><div class="sub"><%= h.formatDate(o.created_at) %></div></td><td><%= o.first_name %> <%= o.last_name %><div class="sub"><%= o.phone %></div></td><td><%= o.city %></td><td><b><%= h.money(o.total) %></b></td><td><span class="status" style="background:<%= STATUSES[o.status].color %>"><%= STATUSES[o.status].label %></span></td></tr><% }) %>
+      </tbody></table></div><% } %>
+    </div>
+  </div>
+  <div>
+    <div class="panel">
+      <h2>Alertes stock</h2>
+      <% if (!lowStock.length) { %><p class="muted">Tous les stocks sont suffisants.</p><% } %>
+      <% lowStock.forEach(v => { %><div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:.9rem"><a href="/admin/produits/<%= v.pid %>"><%= v.name %> <span class="muted">(<%= v.label %>)</span></a><b style="color:<%= v.stock <= 0 ? 'var(--danger)' : 'var(--gold-600)' %>"><%= v.stock %></b></div><% }) %>
+    </div>
+    <div class="panel">
+      <h2>Meilleures ventes</h2>
+      <% if (!top.length) { %><p class="muted">Pas encore de ventes.</p><% } %>
+      <% top.forEach(t => { %><div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:.9rem"><span><%= t.name %> <span class="muted">(<%= t.variant_label %>)</span></span><b><%= t.q %></b></div><% }) %>
+    </div>
+  </div>
+</div>
+<%- include('_bottom') %>

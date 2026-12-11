@@ -1,0 +1,26 @@
+<%- include('_top') %>
+<form class="adm-filters" method="get">
+  <select name="cat" data-autosubmit><option value="">Toutes les catégories</option><% categories.forEach(c => { %><option value="<%= c.id %>" <%= cat === c.id ? 'selected' : '' %>><%= c.name %></option><% }) %></select>
+  <input type="search" name="q" value="<%= q %>" placeholder="Nom, grade…" style="flex:1;min-width:180px">
+  <button class="btn btn-dark btn-sm">Filtrer</button>
+  <a href="/admin/produits/nouveau" class="btn btn-primary btn-sm"><svg class="icon"><use href="#i-plus"/></svg>Nouveau produit</a>
+</form>
+<div class="panel" style="padding:0;overflow:hidden">
+  <div class="table-wrap"><table class="data">
+    <thead><tr><th></th><th>Produit</th><th>Catégorie</th><th>Formats</th><th>Prix</th><th>Stock</th><th>Statut</th></tr></thead>
+    <tbody>
+    <% products.forEach(p => { %>
+      <tr>
+        <td><img class="thumb-sm" src="<%= p.image || '/img/p/' + p.slug + '.svg' %>" alt=""></td>
+        <td><a href="/admin/produits/<%= p.id %>"><b><%= p.name %></b></a><div class="sub"><%= p.grade %> · <%= p.base_type %></div></td>
+        <td><%= p.cat_name %></td>
+        <td><%= p.nb %></td>
+        <td><%= p.min_price === p.max_price ? h.money(p.min_price) : h.money(p.min_price) + ' – ' + h.money(p.max_price) %></td>
+        <td><b style="color:<%= p.min_stock <= 0 ? 'var(--danger)' : p.min_stock <= 10 ? 'var(--gold-600)' : 'inherit' %>"><%= p.stock || 0 %></b></td>
+        <td><%- p.active ? '<span class="badge badge-green">En ligne</span>' : '<span class="badge badge-red">Masqué</span>' %> <%- p.featured ? '<span class="badge badge-gold">Phare</span>' : '' %></td>
+      </tr>
+    <% }) %>
+    </tbody>
+  </table></div>
+</div>
+<%- include('_bottom') %>

@@ -1,0 +1,17 @@
+<%- include('_top') %>
+<p class="muted">Modifiez rapidement les prix et quantités en stock de tous vos conditionnements, puis enregistrez.</p>
+<form method="post" action="/admin/stocks">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <div class="panel" style="padding:0;overflow:hidden">
+    <div class="table-wrap"><table class="data">
+      <thead><tr><th>Catégorie</th><th>Produit</th><th>Format</th><th>Réf.</th><th style="width:140px">Prix TTC</th><th style="width:110px">Stock</th></tr></thead>
+      <tbody>
+        <% rows.forEach(r => { %><tr><td class="sub"><%= r.cat %></td><td><a href="/admin/produits/<%= r.pid %>"><%= r.name %></a></td><td><b><%= r.label %></b></td><td class="sub"><%= r.sku %></td>
+          <td><input type="text" inputmode="decimal" name="price_<%= r.id %>" value="<%= r.price %>"></td>
+          <td><input type="number" name="stock_<%= r.id %>" value="<%= r.stock %>" style="<%= r.stock <= 10 ? 'border-color:var(--gold)' : '' %>"></td></tr><% }) %>
+      </tbody>
+    </table></div>
+  </div>
+  <button class="btn btn-primary btn-lg">Enregistrer les modifications</button>
+</form>
+<%- include('_bottom') %>

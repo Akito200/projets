@@ -1,0 +1,37 @@
+<%- include('_top') %>
+<% const icons = ['car','truck','moto','tractor','boat','gear','factory','grease','drop']; %>
+<div class="adm-grid">
+  <div>
+    <% categories.forEach(c => { %>
+    <form class="panel" method="post" action="/admin/categories">
+      <input type="hidden" name="_csrf" value="<%= csrf %>"><input type="hidden" name="id" value="<%= c.id %>">
+      <h2><span style="display:flex;gap:10px;align-items:center"><span class="cat-icon" style="--c:<%= c.color %>;width:36px;height:36px;border-radius:9px;background:<%= c.color %>;color:#fff;display:grid;place-items:center"><svg class="icon"><use href="#i-<%= c.icon %>"/></svg></span><%= c.name %></span><span class="muted" style="font-size:.85rem;font-weight:500"><%= c.n %> produit(s)</span></h2>
+      <div class="form-grid">
+        <div class="field"><label>Nom</label><input name="name" value="<%= c.name %>"></div>
+        <div class="field"><label>Slug</label><input name="slug" value="<%= c.slug %>"></div>
+        <div class="field full"><label>Accroche</label><input name="tagline" value="<%= c.tagline %>"></div>
+        <div class="field full"><label>Description</label><textarea name="description" style="min-height:70px"><%= c.description %></textarea></div>
+        <div class="field"><label>Couleur</label><input type="color" name="color" value="<%= c.color %>" style="height:46px;padding:4px"></div>
+        <div class="field"><label>Icône</label><select name="icon"><% icons.forEach(i => { %><option <%= c.icon === i ? 'selected' : '' %>><%= i %></option><% }) %></select></div>
+        <div class="field"><label>Ordre</label><input type="number" name="position" value="<%= c.position %>"></div>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:14px"><button class="btn btn-sm btn-dark">Enregistrer</button>
+        <button class="btn btn-sm" style="background:#ffebee;color:var(--danger)" formaction="/admin/categories/<%= c.id %>/supprimer" formnovalidate>Supprimer</button></div>
+    </form>
+    <% }) %>
+  </div>
+  <div>
+    <form class="panel" method="post" action="/admin/categories">
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <h2>Nouvelle catégorie</h2>
+      <div class="field"><label>Nom *</label><input name="name" required></div>
+      <div class="field mt-1"><label>Accroche</label><input name="tagline"></div>
+      <div class="field mt-1"><label>Description</label><textarea name="description" style="min-height:70px"></textarea></div>
+      <div class="field mt-1"><label>Couleur</label><input type="color" name="color" value="#0b4f8a" style="height:46px;padding:4px"></div>
+      <div class="field mt-1"><label>Icône</label><select name="icon"><% icons.forEach(i => { %><option><%= i %></option><% }) %></select></div>
+      <div class="field mt-1"><label>Ordre</label><input type="number" name="position" value="<%= categories.length %>"></div>
+      <button class="btn btn-primary btn-block mt-2">Créer</button>
+    </form>
+  </div>
+</div>
+<%- include('_bottom') %>

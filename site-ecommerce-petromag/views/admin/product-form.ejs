@@ -1,0 +1,65 @@
+<%- include('_top') %>
+<% const specs = h.parseJSON(product.specs).join('\n'); const features = h.parseJSON(product.features).join('\n'); %>
+<a href="/admin/produits" class="btn btn-sm btn-outline" style="margin-bottom:16px">← Produits</a>
+<% if (product.id) { %> <a href="/produit/<%= product.slug %>" target="_blank" class="btn btn-sm btn-outline" style="margin-bottom:16px">Voir sur la boutique</a><% } %>
+<form method="post" action="/admin/produits/enregistrer?_csrf=<%= csrf %>" enctype="multipart/form-data">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <input type="hidden" name="id" value="<%= product.id || '' %>">
+  <div class="adm-grid">
+    <div>
+      <div class="panel">
+        <h2>Informations</h2>
+        <div class="form-grid">
+          <div class="field full"><label>Nom du produit *</label><input name="name" value="<%= product.name || '' %>" required></div>
+          <div class="field"><label>Catégorie *</label><select name="category_id"><% categories.forEach(c => { %><option value="<%= c.id %>" <%= product.category_id === c.id ? 'selected' : '' %>><%= c.name %></option><% }) %></select></div>
+          <div class="field"><label>Lien (slug)</label><input name="slug" value="<%= product.slug || '' %>" placeholder="généré automatiquement"></div>
+          <div class="field"><label>Grade / viscosité</label><input name="grade" value="<%= product.grade || '' %>" placeholder="5W-30"></div>
+          <div class="field"><label>Type de produit</label><input name="base_type" value="<%= product.base_type || '' %>" placeholder="100% Synthétique" list="bases"><datalist id="bases"><option>Huile moteur</option><option>Huile transmission</option><option>Huile hydraulique</option><option>Graisse</option><option>AdBlue</option><option>Antigel</option></datalist></div>
+          <div class="field full"><label>Description courte</label><input name="short_desc" value="<%= product.short_desc || '' %>" maxlength="200"></div>
+          <div class="field full"><label>Description complète</label><textarea name="description"><%= product.description || '' %></textarea></div>
+          <div class="field"><label>Normes & homologations <span class="muted">(une par ligne)</span></label><textarea name="specs"><%= specs %></textarea></div>
+          <div class="field"><label>Avantages <span class="muted">(un par ligne)</span></label><textarea name="features"><%= features %></textarea></div>
+          <div class="field full"><label>Utilisation / applications</label><textarea name="usage" style="min-height:70px"><%= product.usage || '' %></textarea></div>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>Conditionnements, prix & stock <button type="button" class="btn btn-sm btn-outline" id="addVariant"><svg class="icon"><use href="#i-plus"/></svg>Ajouter</button></h2>
+        <div class="table-wrap"><table class="data">
+          <thead><tr><th>Format</th><th>Prix TTC (DH)</th><th>Prix barré</th><th>Stock</th><th>Référence</th><th></th></tr></thead>
+          <tbody id="variantRows">
+          <% variants.forEach(v => { %>
+            <tr><td><input type="hidden" name="v_id" value="<%= v.id || '' %>"><input type="text" name="v_label" value="<%= v.label %>" placeholder="5L"></td>
+              <td><input type="text" name="v_price" value="<%= v.price %>" inputmode="decimal"></td>
+              <td><input type="text" name="v_compare" value="<%= v.compare_price || '' %>" inputmode="decimal"></td>
+              <td><input type="number" name="v_stock" value="<%= v.stock %>"></td>
+              <td><input type="text" name="v_sku" value="<%= v.sku || '' %>" placeholder="auto"></td>
+              <td><button type="button" class="link-btn" data-remove-row aria-label="Retirer"><svg class="icon"><use href="#i-trash"/></svg></button></td></tr>
+          <% }) %>
+          </tbody>
+        </table></div>
+        <template id="variantTpl"><tr><td><input type="hidden" name="v_id" value=""><input type="text" name="v_label" placeholder="20L"></td><td><input type="text" name="v_price" inputmode="decimal"></td><td><input type="text" name="v_compare" inputmode="decimal"></td><td><input type="number" name="v_stock" value="0"></td><td><input type="text" name="v_sku" placeholder="auto"></td><td><button type="button" class="link-btn" data-remove-row aria-label="Retirer"><svg class="icon"><use href="#i-trash"/></svg></button></td></tr></template>
+      </div>
+    </div>
+    <div>
+      <div class="panel">
+        <h2>Publication</h2>
+        <label class="checkbox"><input type="checkbox" name="active" value="1" <%= product.active ? 'checked' : '' %>>Visible sur la boutique</label>
+        <label class="checkbox mt-1"><input type="checkbox" name="featured" value="1" <%= product.featured ? 'checked' : '' %>>Produit phare (page d'accueil)</label>
+        <button class="btn btn-primary btn-block mt-3">Enregistrer</button>
+      </div>
+      <div class="panel">
+        <h2>Photo</h2>
+        <img src="<%= product.image || (product.slug ? '/img/p/' + product.slug + '.svg' : '/static/img/favicon.svg') %>" alt="" style="width:100%;border-radius:10px;background:var(--bg-soft);margin-bottom:12px">
+        <div class="field"><input type="file" name="image" accept="image/jpeg,image/png,image/webp"><span class="hint">JPG, PNG ou WebP, 4 Mo max. Format carré conseillé (1000×1000). Sans photo, un visuel est généré automatiquement.</span></div>
+        <% if (product.image) { %><label class="checkbox mt-1"><input type="checkbox" name="remove_image" value="1">Supprimer la photo (revenir au visuel auto)</label><% } %>
+      </div>
+    </div>
+  </div>
+</form>
+<% if (product.id) { %>
+<form method="post" action="/admin/produits/<%= product.id %>/supprimer" data-confirm="Supprimer définitivement ce produit ?">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <button class="btn btn-sm" style="background:#ffebee;color:var(--danger)">Supprimer ce produit</button>
+</form>
+<% } %>
+<%- include('_bottom') %>

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Connexion · Admin Petromag</title>
+<link rel="icon" href="/static/img/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css"><link rel="stylesheet" href="/static/css/admin.css"></head>
+<body>
+<div class="login-wrap">
+  <form class="login-card" method="post" action="/admin/login">
+    <div class="logo" style="margin-bottom:24px"><%- include('../partials/logo') %><span class="logo-text"><b>PETROMAG</b><small>Administration</small></span></div>
+    <h2 style="font-size:1.3rem">Connexion</h2>
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <% if (error) { %><div class="flash flash-error"><%= error %></div><% } %>
+    <div class="field"><label for="email">E-mail</label><input id="email" type="email" name="email" value="<%= email %>" required autocomplete="username" autofocus></div>
+    <div class="field mt-2"><label for="password">Mot de passe</label><input id="password" type="password" name="password" required autocomplete="current-password"></div>
+    <button class="btn btn-primary btn-block btn-lg mt-3" type="submit">Se connecter</button>
+    <p class="center mt-2"><a href="/" class="muted" style="font-size:.88rem">← Retour au site</a></p>
+  </form>
+</div>
+</body></html>

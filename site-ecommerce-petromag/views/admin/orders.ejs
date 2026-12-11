@@ -1,0 +1,33 @@
+<%- include('_top') %>
+<div class="status-tabs">
+  <a href="/admin/commandes" class="<%= !status ? 'active' : '' %>">Toutes (<%= Object.values(counts).reduce((a,b)=>a+b,0) %>)</a>
+  <% Object.entries(STATUSES).forEach(([k, s]) => { %><a href="?statut=<%= k %>" class="<%= status === k ? 'active' : '' %>"><%= s.label %> (<%= counts[k] || 0 %>)</a><% }) %>
+</div>
+<form class="adm-filters" method="get">
+  <% if (status) { %><input type="hidden" name="statut" value="<%= status %>"><% } %>
+  <input type="search" name="q" value="<%= q %>" placeholder="N°, nom, téléphone, ville…" style="flex:1;min-width:200px">
+  <button class="btn btn-dark btn-sm">Rechercher</button>
+  <a href="/admin/commandes/export.csv" class="btn btn-outline btn-sm">Exporter (Excel/CSV)</a>
+</form>
+<div class="panel" style="padding:0;overflow:hidden">
+  <div class="table-wrap"><table class="data">
+    <thead><tr><th>N°</th><th>Date</th><th>Client</th><th>Ville</th><th>Articles</th><th>Paiement</th><th>Total</th><th>Statut</th></tr></thead>
+    <tbody>
+    <% if (!orders.length) { %><tr><td colspan="8" class="center muted" style="padding:40px">Aucune commande.</td></tr><% } %>
+    <% orders.forEach(o => { %>
+      <tr>
+        <td><a href="/admin/commandes/<%= o.id %>"><b><%= o.number %></b></a></td>
+        <td><%= h.formatDate(o.created_at) %></td>
+        <td><%= o.first_name %> <%= o.last_name %><% if (o.company) { %><div class="sub"><%= o.company %></div><% } %><div class="sub"><%= o.phone %></div></td>
+        <td><%= o.city %></td>
+        <td><%= o.items %></td>
+        <td><%= o.payment_method === 'cod' ? 'Livraison' : 'Virement' %></td>
+        <td><b><%= h.money(o.total) %></b></td>
+        <td><span class="status" style="background:<%= STATUSES[o.status].color %>"><%= STATUSES[o.status].label %></span></td>
+      </tr>
+    <% }) %>
+    </tbody>
+  </table></div>
+</div>
+<% if (pages > 1) { %><div class="pager"><% for (let i = 1; i <= pages; i++) { %><% if (i === page) { %><span><%= i %></span><% } else { %><a href="?page=<%= i %><%= status ? '&statut=' + status : '' %><%= q ? '&q=' + encodeURIComponent(q) : '' %>"><%= i %></a><% } %><% } %></div><% } %>
+<%- include('_bottom') %>
