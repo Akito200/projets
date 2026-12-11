@@ -1,0 +1,27 @@
+<article class="product-card" style="--c: <%= p.cat_color || '#ffb81c' %>">
+  <div class="badges">
+    <% if (p.promo_pct) { %><span class="badge badge-promo">Jusqu'à −<%= p.promo_pct %>%</span><% } %>
+    <% if (p.featured) { %><span class="badge badge-gold">Best-seller</span><% } %>
+    <% if (!p.quick_vid) { %><span class="badge badge-red">Rupture</span><% } %>
+  </div>
+  <div class="thumb">
+    <img src="<%= p.image || '/img/p/' + p.slug + '.svg' + (p.quick_label ? '?v=' + encodeURIComponent(p.quick_label) : '') %>" alt="<%= p.name %>" loading="lazy" width="400" height="400">
+  </div>
+  <div class="body">
+    <span class="cat"><i></i><%= p.cat_name %></span>
+    <h3><a href="/produit/<%= p.slug %>"><%= p.name %></a></h3>
+    <% if (p.grade || p.base_type) { %><div class="spec-row"><% if (p.grade) { %><b><%= p.grade %></b><% } %><% if (p.base_type) { %><span><%= p.base_type %></span><% } %></div><% } %>
+    <% if (p.keySpecs && p.keySpecs.length) { %><ul class="chips"><% p.keySpecs.forEach(sp => { %><li><%= sp %></li><% }) %></ul><% } %>
+    <span class="formats">Formats : <%= p.formats %></span>
+    <div class="foot">
+      <div class="price"><small><%= p.nb_variants > 1 ? 'À partir de' : 'Prix TTC' %></small><%= h.money(p.min_price) %></div>
+      <% if (p.quick_vid) { %>
+      <form action="/panier/ajouter" method="post" data-ajax-cart>
+        <input type="hidden" name="_csrf" value="<%= csrf %>"><input type="hidden" name="variant_id" value="<%= p.quick_vid %>"><input type="hidden" name="qty" value="1">
+        <button class="icon-btn" type="submit" aria-label="Ajouter <%= p.name %> (<%= p.quick_label %>) au panier" title="Ajouter au panier (<%= p.quick_label %>)"><svg class="icon"><use href="#i-cart"/></svg></button>
+      </form>
+      <% } %>
+    </div>
+    <label class="cmp"><input type="checkbox" data-compare="<%= p.id %>" data-name="<%= p.name %>"><span>Comparer</span></label>
+  </div>
+</article>
